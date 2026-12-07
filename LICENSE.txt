@@ -1,0 +1,91 @@
+KANEKATA END USER LICENSE AGREEMENT (FREEWARE)
+Version 1.0 - applies to Kanekata 1.0.0-beta and later unless replaced
+
+Kanekata is free, closed-source software. By installing, copying or using Kanekata
+("the Software") you agree to these terms. If you do not agree, do not install or use it.
+
+"Author" means the owner of the Kanekata project (GitHub: cadman86), who holds all
+rights in the Software.
+
+1. GRANT OF LICENSE
+   The Author grants you a free, worldwide, non-exclusive, non-transferable licence to
+   download, install and use the Software on any number of computers, for personal,
+   educational and commercial purposes, including commercial reverse-engineering, CAD and
+   manufacturing work. You own the models, sketches, files and other output you create
+   with the Software.
+
+   You may share the official, unmodified installers (as published by the Author, for
+   example on https://github.com/cadman86/Kanekata/releases) free of charge, provided
+   this licence and all notices stay with them.
+
+2. RESTRICTIONS
+   Except as allowed in section 3 or by applicable law that cannot be excluded, you may
+   not:
+   a) decompile, disassemble, reverse-engineer or otherwise try to obtain the source
+      code of the Software;
+   b) modify, adapt, translate or create derivative works of the Software, or
+      distribute modified copies or binaries;
+   c) sell, rent, lease, sublicense or charge for the Software, or bundle, embed or
+      include it in another product or service that is sold or commercially
+      distributed, without the Author's written permission;
+   d) remove or alter any copyright, trademark or licence notice.
+
+3. THIRD-PARTY AND OPEN-SOURCE COMPONENTS
+   The Software includes open-source components (Python, NumPy, SciPy, VTK, Open3D,
+   Qt for Python / PySide6 and others) listed with their licences in
+   THIRD_PARTY_NOTICES.txt. Each is licensed to you under its own licence, and nothing
+   in this agreement limits your rights under those licences. In particular, the Qt for
+   Python libraries (PySide6, shiboken6 and the Qt libraries they contain) are licensed
+   under the GNU Lesser General Public License v3.0: you may replace them with your own
+   compatible versions, and you may reverse-engineer the Software only as far as needed
+   to debug such a replacement, as the LGPL v3.0 allows.
+
+4. TRADEMARKS AND AFFILIATION
+   Kanekata(TM) and the Kanekata logo are trademarks of the Author. This licence gives
+   you no right to use them except to refer to the Software truthfully. See TRADEMARKS.md.
+
+   Kanekata(TM) is an independent third-party co-pilot for Autodesk(R) Fusion(TM) and is
+   not affiliated with, endorsed by, or sponsored by Autodesk, Inc. Autodesk and Fusion
+   are registered trademarks or trademarks of Autodesk, Inc., and/or its subsidiaries
+   and/or affiliates in the USA and/or other countries. Kanekata works with Autodesk
+   Fusion through its public API; a valid Fusion licence from Autodesk is your
+   responsibility. Other names are the trademarks of their respective owners.
+
+5. UPDATES AND NETWORK USE
+   The Software can check GitHub for newer versions (you can turn this off in Settings)
+   and can download and run an update installer when you choose to. It sends no
+   personal data, scans or telemetry. Bug-report files are only created and shared when
+   you choose to do so.
+
+6. NO WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, NON-INFRINGEMENT AND UNINTERRUPTED OR
+   ERROR-FREE OPERATION. THIS IS A BETA VERSION AND MAY CONTAIN ERRORS.
+
+   GEOMETRY, DIMENSIONS, SKETCHES, FEATURES AND CAD MODELS PRODUCED WITH THE SOFTWARE ARE
+   DERIVED FROM MEASURED SCAN DATA AND ALWAYS CONTAIN SCANNING AND FITTING ERROR. YOU ARE
+   SOLELY RESPONSIBLE FOR CHECKING THEM AGAINST THE PHYSICAL PART OR ITS SPECIFICATION
+   BEFORE ANY MANUFACTURING, PURCHASING OR SAFETY-RELEVANT USE.
+
+7. LIMITATION OF LIABILITY
+   TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE AUTHOR OR
+   CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY OR
+   CONSEQUENTIAL DAMAGES, INCLUDING BUT NOT LIMITED TO MANUFACTURING DEFECTS, SCRAPPED
+   PARTS OR MATERIAL, MACHINE OR TOOL DAMAGE OR CRASHES, LOSS OF DATA, LOSS OF PROFITS,
+   BUSINESS INTERRUPTION, OR DAMAGES ARISING FROM CAD MODELS OR DIMENSIONS GENERATED FROM
+   SCAN DATA, HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, EVEN IF ADVISED OF THE
+   POSSIBILITY OF SUCH DAMAGE. WHERE LIABILITY CANNOT BE EXCLUDED, IT IS LIMITED TO THE
+   AMOUNT YOU PAID FOR THE SOFTWARE (ZERO).
+
+8. TERMINATION
+   This licence ends automatically if you break its terms. You must then stop using the
+   Software and delete all copies. Sections 4, 6, 7 and 8 survive termination.
+
+9. GENERAL
+   If any part of this agreement is held unenforceable, the rest remains in effect. The
+   Author may publish new versions of this agreement for future releases. This agreement
+   is the entire agreement about the Software between you and the Author.
+
+Copyright (c) 2026 the Kanekata project owner. All rights reserved, except as granted
+above and except for the third-party components listed in THIRD_PARTY_NOTICES.txt.

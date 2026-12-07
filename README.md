@@ -1,0 +1,207 @@
+# Kanekata
+
+*矩形 — "kane", the carpenter's square, and "kata", form.*
+
+### High-Speed Reverse Engineering Co-Pilot for Autodesk® Fusion™
+
+*Bridge the gap between raw 3D scanner meshes and native parametric CAD, without paying
+thousands for standalone enterprise reverse-engineering suites.*
+
+**Kanekata for Autodesk Fusion** runs side by side with Fusion (Personal, Commercial or
+Education) over a live local bridge. It turns multi-million-triangle `.stl`, `.ply` and
+`.obj` scans into native, editable timeline features: it aligns the scan to a proper
+datum, fits the exact geometry under it and pushes sketches and features straight into
+your open design, while colouring how far your CAD is from the scan. Free to use
+(freeware).
+
+[![Download](https://img.shields.io/github/v/release/cadman86/Kanekata?include_prereleases&label=download&color=ff7a1a)](https://github.com/cadman86/Kanekata/releases)
+[![License: Freeware](https://img.shields.io/badge/license-freeware-blue)](LICENSE.txt)
+
+<!-- Hero demo: replace with a GIF or video of scan -> align -> fit -> Fusion -->
+<p align="center"><i>Demo GIF coming soon: Align → Extract → Live deviation in Fusion</i></p>
+
+> **This is a beta (1.0 Beta).** It works end to end but has been tested on a limited set
+> of scanners and Fusion setups. Please report anything odd with the
+> **v1.0 Beta — Report bug** button in the toolbar or on the
+> [Issues](https://github.com/cadman86/Kanekata/issues) page. Test scans from Revopoint,
+> Creality, Einstar and other scanners are very welcome.
+
+> Kanekata™ is an independent third-party co-pilot for Autodesk® Fusion™ and is not
+> affiliated with, endorsed by, or sponsored by Autodesk, Inc. Autodesk and Fusion are
+> registered trademarks or trademarks of Autodesk, Inc.
+
+---
+
+## Contents
+
+- [Why Kanekata + Fusion](#why-kanekata--fusion)
+- [System requirements](#system-requirements)
+- [Install](#install)
+- [60-second quickstart](#60-second-quickstart)
+- [Beta feedback and bug reports](#beta-feedback-and-bug-reports)
+- [Documentation](#documentation)
+- [Privacy](#privacy) · [License](#license) · [Trademarks](#trademarks) · [Disclaimer](#disclaimer)
+
+---
+
+## Standout features
+
+1. **Multi-million-triangle scans without lag.** An automatic 150k-triangle interactive
+   proxy keeps the view fast; alignment and repairs are replayed on the full-resolution
+   scan when you save, export or send.
+2. **Native, editable timeline features, on every Fusion tier.** Real parametric
+   sketches, extrudes, revolves, lofts, fillets and chamfers go straight into Fusion's
+   timeline, not uneditable mesh conversions.
+3. **Smart 3-2-1 datum alignment and Quick Extract.** Pick faces, bores, edges (`E`),
+   corners (`C`), rounds (`Q`) and mid-planes; two-pass outlier-rejected fitting and
+   automatic orthonormalisation; Quick Extract chains three clicks straight into fitting.
+4. **Best-fit primitives and design-intent snapping.** Planes, cylinders, cones and
+   spheres with nominal metric / imperial snapping, bolt-circle and slot recognition, and
+   bicubic B-spline (NURBS) auto-surfacing for organic areas.
+5. **Live CAD-to-scan deviation heatmaps and preview ghosts.** A ±0.05 mm tolerance
+   heatmap from Fusion's solid bodies, refreshed on every save, plus translucent blue
+   preview ghosts in Fusion before you commit a feature.
+
+## Why Kanekata + Fusion
+
+| Task | Fusion mesh workspace on its own | Kanekata + Fusion |
+|---|---|---|
+| **Alignment** | Move the mesh by hand onto your construction geometry | Auto align, 3-2-1 datums from faces / edges / corners / holes, symmetry alignment, marker and touching planes, crop box for clutter |
+| **Primitive extraction** | Section sketches and manual fitting, one feature at a time | Click a face: exact plane, cylinder, cone or sphere with RMS; standard-size snapping; pushed as construction plane, extrude or revolve |
+| **Design intent** | Applied by hand while sketching | Squared to 0/45/90°, coaxial grouping, nominal metric / imperial sizes, symmetry, slots and bolt circles, fillets and chamfers detected |
+| **Organic surfacing** | Manual surface modelling over the mesh | Paint an area: bicubic B-spline surface patch, stitched to its neighbours |
+| **Live CAD-to-scan deviation** | Compare visually | Pull Fusion's bodies back and colour the scan: green in tolerance, warm proud, cold undercut, on every save |
+
+*Fusion's own mesh tools differ by version and subscription; the left column describes the
+manual route.*
+
+## System requirements
+
+| Component | Minimum | Recommended (2M+ triangle scans) |
+|---|---|---|
+| OS | Windows 10, 64-bit, build 1903 or newer | Windows 10 / 11, 64-bit |
+| CAD host | Autodesk Fusion (Personal, Commercial or Education) | Latest Fusion release |
+| CPU | 4-core x86-64 (Intel Core i5 / AMD Ryzen 5) | 6+ cores (Core i7/i9, Ryzen 7/9) |
+| RAM | 8 GB (scans up to ~500k triangles next to Fusion) | 16–32 GB (3M+ triangle scans next to Fusion) |
+| Graphics | OpenGL 3.2+ (dedicated or modern integrated GPU) | Dedicated GPU (GTX 1660 / RTX 3060 or better) |
+| Storage | 1.5 GB free (installer, runtime and temporary files) | 5 GB+ free on an SSD (fast session autosaves) |
+| Display | 1280 × 800 | 1920 × 1080, or two screens for Kanekata and Fusion side by side |
+
+- **Architecture:** a 64-bit x86 (x86-64) processor is required. Windows on ARM
+  (Snapdragon) is not supported, because some native libraries exist only for x86-64.
+- **Why modest computers cope:** Kanekata always works on a 150,000-triangle proxy of the
+  scan in the 3D view and only processes the full-resolution mesh when it saves, exports
+  or sends to Fusion.
+
+Kanekata checks these on start and explains a problem (for example an old graphics driver
+or a Remote Desktop session without OpenGL 3.2) instead of closing silently.
+
+## Install
+
+1. Download **`Kanekata-Setup-1.0.0-beta.exe`** from
+   [Releases](https://github.com/cadman86/Kanekata/releases). Everything is inside:
+   Python, libraries, the program, the Fusion add-in and two sample scans. No internet is
+   needed during the install.
+2. Run it. It installs for your Windows user only (`%LOCALAPPDATA%\Programs\Kanekata`) and
+   needs no administrator rights.
+   - **SmartScreen:** the beta installers are not code-signed, so Windows may say
+     "Windows protected your PC". Click **More info → Run anyway**. You can check the file
+     against `SHA256SUMS.txt` on the release page:
+     `certutil -hashfile Kanekata-Setup-1.0.0-beta.exe SHA256`.
+3. Restart Fusion. The **KanekataBridge** add-in loads by itself and adds
+   **Kanekata Align Mesh** to the **Mesh** tab under **Modify**.
+
+**Two ways to start:** from the desktop shortcut (then open a scan), or in Fusion select a
+mesh body and choose *Mesh → Modify → Kanekata Align Mesh*. Either way, Kanekata connects to
+Fusion by itself; the status bar shows *Fusion: connected*.
+
+**Updates:** Kanekata checks GitHub for a newer release on start and shows a banner; one
+click downloads and runs the small update installer. **Uninstall:** *Settings → Apps →
+Kanekata → Uninstall* (removes the program and the add-in).
+
+## 60-second quickstart
+
+Try it with `samples/bracket_scan.ply` (Start menu → Kanekata → *Sample scans*).
+
+1. **Open** the scan (Ctrl+O) – STL, PLY or OBJ. If the turntable or putty is in it, use
+   **Crop box** first.
+2. **Align:** press **A** (Auto align) and **Accept**, or click three faces / holes with
+   **Quick Extract** on. Right-click assigns a feature in one go.
+3. **Extract:** in step 4, press **G** (Smart grow), click a face or hole, then **Fit
+   primitive**. Press **Std** to snap a hole to a standard size. Tick **Preview in Fusion**
+   to see it as a ghost first.
+4. **Push:** press **P**. The plane, hole or boss appears in Fusion's timeline as a native
+   feature. For profiles, **Cut + fit sketch** gives a dimensioned, constrained sketch
+   (slots and bolt circles included) with its extrude.
+5. **Verify:** model in Fusion, then press **D** (or save in Fusion with auto-sync on).
+   The scan turns green where your CAD is within ±0.05 mm, warm where it is proud, cold
+   where it is undercut.
+
+Press **H** any time for the key list, **F1** for the guided tour.
+
+## Beta feedback and bug reports
+
+- **In the app:** **v1.0 Beta — Report bug** (toolbar) opens a GitHub issue already filled
+  with the Kanekata version, Windows build, CPU, memory, OpenGL renderer and Fusion link
+  state. It never sends file names or geometry, and you review it before submitting.
+- **On GitHub:** [open an issue](https://github.com/cadman86/Kanekata/issues/new). Say
+  which scanner made the scan and attach the scan if you can share it.
+- **After an error:** the error window has **Copy details** with the same system summary
+  and the technical trace; paste it into the issue.
+
+## Documentation
+
+- [Reference Guide](docs/REFERENCE_GUIDE.md) – every tool, by task (also under
+  **Help → Reference Guide** in the app, offline)
+- [Fusion add-in](docs/FUSION_ADDIN.md)
+- [Licence agreement](LICENSE.txt)
+- [Legal notes](docs/LEGAL.md) · [Name and logo](TRADEMARKS.md) · [Third-party software](THIRD_PARTY_NOTICES.txt) ·
+  [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
+
+## Privacy
+
+Kanekata works offline. It collects no data, sends no telemetry and has no accounts; your
+scans never leave your computer. The Fusion link uses only a local connection
+(`127.0.0.1`) protected by a random token. The only network request is the optional
+update check, which asks GitHub for the list of Kanekata releases (it can be turned off in
+*Settings*).
+
+## License
+
+Kanekata is **free to use**, for personal and commercial work, but it is **closed-source
+software**: see the licence agreement in [LICENSE.txt](LICENSE.txt). In short, you may
+install and use it anywhere and share the official installers unchanged; you may not
+decompile, modify, resell or bundle it without permission. It comes **as is**, without
+warranty.
+
+The installer includes open-source components (Python, NumPy, SciPy, VTK, Open3D, Qt for
+Python / PySide6 and others), each under its own licence; see
+[THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). The Qt for Python libraries are used
+under the LGPL v3.0 and can be replaced by users as that licence allows.
+
+The sample scans in `samples/` are released under CC0 1.0.
+
+**The Kanekata name and logo** are trademarks of the project owner and may not be used
+for other or modified software, or to suggest endorsement, without written permission.
+See [TRADEMARKS.md](TRADEMARKS.md).
+
+## Trademarks
+
+Kanekata™ and the Kanekata logo are trademarks of the Kanekata project owner; see
+[TRADEMARKS.md](TRADEMARKS.md).
+
+Kanekata™ is an independent third-party co-pilot for Autodesk® Fusion™ and is not
+affiliated with, endorsed by, or sponsored by Autodesk, Inc. Autodesk and Fusion are
+registered trademarks or trademarks of Autodesk, Inc., and/or its subsidiaries and/or
+affiliates in the USA and/or other countries. Kanekata works with all tiers of Autodesk
+Fusion (Personal, Commercial and Education) through standard public Fusion API modelling
+commands. Revopoint, Creality and Einstar are trademarks of their respective owners. All
+other names belong to their respective holders and are used only to describe
+compatibility.
+
+## Disclaimer
+
+Kanekata is provided **"as is", without warranty of any kind**. See sections 6 and 7 of
+the [licence agreement](LICENSE.txt). Reverse-engineered geometry comes from measured data and always
+contains scanning and fitting error. Check critical dimensions against the physical part
+or the original specification before you manufacture anything.
