@@ -14,7 +14,7 @@ KanekataBridge entries, remove the older one.
 ## Align a mesh from Fusion
 
 1. In the **Mesh** tab, choose **Modify → Kanekata Align Mesh**.
-2. Select the mesh body and press **Align**. Kanekata opens with that scan.
+2. Pick the mesh body (or select it before you click the button). Kanekata opens at once, with no OK to press. Fusion stays fully unlocked for side-by-side modelling while Kanekata is open; close the Kanekata window to cancel (the original body is shown again).
 3. Align, repair and sketch, then press **Send to Fusion**.
 4. Fusion imports:
    - the aligned mesh, named `<body>_Aligned`;
@@ -43,7 +43,9 @@ socket on `127.0.0.1` with a random token. Kanekata's status bar shows
 | Alignment references | Construction planes, axes and points |
 
 **Notes:**
-- **Aligned scan.** Before the first live feature, Kanekata places the aligned scan in the design so the features sit on it. When Kanekata was opened from *Align Mesh*, *Send to Fusion* moves the scan instead.
+- **Aligned scan.** Before the first live feature, Kanekata places the aligned scan in the design ("Kanekata scan (name)") so the features sit on it; it is replaced, not duplicated, after a re-alignment. When Kanekata was opened from *Align Mesh*, the raw body is hidden meanwhile; *Send to Fusion* replaces the live scan with the full-resolution `<body>_Aligned` mesh, and closing Kanekata without sending removes it and shows the raw body again.
+- **Preview ghost.** With *Preview in Fusion* ticked, the fitted primitive and the current sketch are drawn as a see-through blue ghost (custom graphics, not in the timeline) until you push.
+- **Surfaces.** A B-spline surface body is tried first; if Fusion refuses it, the patch is built as a loft through the curve net (the curve sketch is hidden) and the push message names the reason.
 - **Deviation.** *Fusion → Sync Fusion deviation now* (key **D**), or saving the Fusion document when auto-sync is on, pulls the visible solid bodies back into Kanekata. They are coloured by distance to the scan: green within tolerance, warm colours where the CAD is proud of the scan.
 - **Fillets and chamfers** are applied only to edges that are still sharp in Fusion. Edges your sketch already rounds are reported and skipped.
 - **Errors.** If Fusion cannot build a feature (for example, a cut with no body to cut yet), the reason appears in Kanekata's status bar and nothing else in the design changes.
@@ -54,5 +56,6 @@ socket on `127.0.0.1` with a random token. Kanekata's status bar shows
 |---|---|
 | Status bar says "Fusion: not connected" | Make sure the add-in is running: *Scripts and Add-Ins*, KanekataBridge, **Run**. Then restart Kanekata. |
 | "Kanekata Align Mesh" is missing | Restart Fusion after installing, and check that *Run on Startup* is ticked. |
+| An update changed nothing in Fusion | Fusion loads the add-in at start-up: restart Fusion after every update. |
 | Two KanekataBridge entries | Remove the older one. Only one copy may run. |
 | A push reports an error | Read the reason in the status bar. Push the body first, then cuts and fillets. |

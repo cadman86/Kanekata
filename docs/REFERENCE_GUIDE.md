@@ -35,7 +35,16 @@ connects to it by itself over a local connection (`127.0.0.1`, random token). Th
 bar shows *Fusion: connected*. Every *Push to Fusion now* button then adds the feature to
 the open design straight away, and Fusion's bodies can be pulled back to colour the
 CAD-vs-scan deviation. Before the first live feature, Kanekata places the aligned scan in
-the design so features land on it.
+the design so features land on it (when started from *Align Mesh*, the raw body is hidden
+meanwhile and *Send to Fusion* swaps in the full-resolution aligned mesh).
+
+**Side by side with Fusion.** *Mesh → Modify → Kanekata Align Mesh* opens Kanekata straight
+away (a pre-selected mesh needs no confirmation) and returns control to Fusion: you can keep
+modelling, edit the timeline and push features at the same time. Close the Kanekata window
+to cancel; the original body is shown again.
+
+**The side panel** sizes itself to your screen (about 30% of the window, never so narrow
+that text is cut off). Drag the divider to change it; Kanekata remembers the width.
 
 **Sessions.** Ctrl+S saves everything as a `.kanekata` file (a zip of JSON and NumPy
 arrays, no executable code). Autosave runs every 3 minutes by default; after a crash Kanekata offers to restore.
@@ -178,6 +187,13 @@ Paint or smart-grow a free-form area and press **Surface painted area**. A curve
 drawn on the scan with the RMS and largest deviation. **Push to Fusion** builds a bicubic
 B-spline surface body; tick **Stitch patches** to join neighbouring patches.
 
+If Fusion cannot build the B-spline face, Kanekata falls back to a **loft through the curve
+net**: you get the same surface as a loft feature, its curves in a hidden sketch
+("Kanekata Surface N curves") that you can show and edit, and the push message says so. If
+the loft fails too, nothing is left behind. Best results: one curved area per patch; a
+patch that wraps more than about 120° (for example three sides of a U) is better split in
+two.
+
 ### 3.7 Live CAD-to-scan deviation
 
 *Fusion → Sync Fusion deviation now* (**D**) pulls the visible solid bodies from Fusion and
@@ -274,6 +290,12 @@ is stale. Only one copy of the add-in may run.
 
 **A push reports an error.** The reason is in the status line and nothing else in the
 design changed. Push the body before cuts and fillets.
+
+**I updated Kanekata but Fusion behaves as before.** Fusion loads the add-in at start-up:
+close and reopen Fusion after installing an update.
+
+**Editing a surface's curve sketch shows the curves flattened.** Fusion turns the view to
+look straight at the sketch plane; the curves are still 3D. Orbit the view to see them.
 
 **Kanekata says the graphics driver lacks OpenGL 3.2.** Update the driver from NVIDIA,
 AMD or Intel, run Kanekata on the computer itself rather than over Remote Desktop, or on
