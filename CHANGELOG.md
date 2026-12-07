@@ -12,6 +12,10 @@ First public release (beta).
 - The program files are installed as compiled bytecode. Third-party licences are listed in THIRD_PARTY_NOTICES.txt and in *Help → License & Third-Party Notices*.
 
 ### Added
+- **Side-by-side with Fusion:** *Align Mesh* no longer blocks Fusion. Kanekata opens at once (no OK click with a pre-selected mesh), Fusion stays usable, closing Kanekata cancels.
+- The aligned scan replaces the raw mesh in Fusion as soon as you push something from an *Align Mesh* session.
+- Surface patches fall back to a loft through the curve net when Fusion refuses the B-spline face; the curve sketch is hidden, nothing is left behind on failure, and the push message says why.
+- Side panel sizes itself to the screen (high-DPI safe) and remembers its width; larger up/down and drop-down arrows.
 - **Quick Extract** mode: three clicks set the datum, then straight to fitting primitives.
 - **Crop box** in Step 1 for turntables, putty and clutter, with undo.
 - **Slot and bolt-circle recognition** in sketches: obround slots rebuilt exactly with a standard width; bolt circles (3+ equal holes) snapped to a 0.5 mm BCD, centred on a concentric bore, sent to Fusion as a dimensioned construction circle.

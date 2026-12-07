@@ -112,8 +112,9 @@ or a Remote Desktop session without OpenGL 3.2) instead of closing silently.
    **Kanekata Align Mesh** to the **Mesh** tab under **Modify**.
 
 **Two ways to start:** from the desktop shortcut (then open a scan), or in Fusion select a
-mesh body and choose *Mesh → Modify → Kanekata Align Mesh*. Either way, Kanekata connects to
-Fusion by itself; the status bar shows *Fusion: connected*.
+mesh body and choose *Mesh → Modify → Kanekata Align Mesh*: Kanekata opens at once and
+**Fusion stays fully usable** for side-by-side modelling while you work. Either way, Kanekata
+connects to Fusion by itself; the status bar shows *Fusion: connected*.
 
 **Updates:** Kanekata checks GitHub for a newer release on start and shows a banner; one
 click downloads and runs the small update installer. **Uninstall:** *Settings → Apps →
