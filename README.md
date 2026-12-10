@@ -1,6 +1,6 @@
 # Kanekata
 
-*矩形 — "kane", the carpenter's square, and "kata", form.*
+*矩形 — "kane", the carpenter's square, and "kata", form. Formerly ScanTrue.*
 
 ### High-Speed Reverse Engineering Co-Pilot for Autodesk® Fusion™
 
@@ -14,15 +14,19 @@ datum, fits the exact geometry under it and pushes sketches and features straigh
 your open design, while colouring how far your CAD is from the scan. Free to use
 (freeware).
 
+**100% offline. Your scans never leave your computer.** No cloud, no uploads, no account
+and no subscription, so it is fine for customer parts under NDA and for shops with no
+internet on the floor.
+
 [![Download](https://img.shields.io/github/v/release/cadman86/Kanekata?include_prereleases&label=download&color=ff7a1a)](https://github.com/cadman86/Kanekata/releases)
 [![License: Freeware](https://img.shields.io/badge/license-freeware-blue)](LICENSE.txt)
+[![Works offline](https://img.shields.io/badge/works-100%25%20offline-2ea44f)](#privacy)
 
-<!-- Hero demo: replace with a GIF or video of scan -> align -> fit -> Fusion -->
-<p align="center"><i>Demo GIF coming soon: Align → Extract → Live deviation in Fusion</i></p>
+<p align="center"><img src="docs/screenshots/05%20Holes%20and%20bosses%20found.png" alt="Kanekata finding every hole on a scanned bracket" width="900"></p>
 
-> **This is a beta (1.0 Beta).** It works end to end but has been tested on a limited set
+> **This is a beta (1.3 Beta).** It works end to end but has been tested on a limited set
 > of scanners and Fusion setups. Please report anything odd with the
-> **v1.0 Beta — Report bug** button in the toolbar or on the
+> **v1.3 Beta — Report bug** button in the toolbar or on the
 > [Issues](https://github.com/cadman86/Kanekata/issues) page. Test scans from Revopoint,
 > Creality, Einstar and other scanners are very welcome.
 
@@ -34,6 +38,7 @@ your open design, while colouring how far your CAD is from the scan. Free to use
 
 ## Contents
 
+- [Screenshots](#screenshots)
 - [Why Kanekata + Fusion](#why-kanekata--fusion)
 - [System requirements](#system-requirements)
 - [Install](#install)
@@ -58,9 +63,54 @@ your open design, while colouring how far your CAD is from the scan. Free to use
 4. **Best-fit primitives and design-intent snapping.** Planes, cylinders, cones and
    spheres with nominal metric / imperial snapping, bolt-circle and slot recognition, and
    bicubic B-spline (NURBS) auto-surfacing for organic areas.
-5. **Live CAD-to-scan deviation heatmaps and preview ghosts.** A ±0.05 mm tolerance
+5. **Kane Clean and quick clean-up tools.** Every scan is checked as it opens for
+   floating dust, broken topology, flipped faces, pinholes, scanner grain and turntable
+   slabs, and fixed in one click, without sealing real holes and bores. A lasso, loose-bit
+   remover, cut plane and crop box handle the rest, all undoable.
+6. **Live CAD-to-scan deviation heatmaps and preview ghosts.** A ±0.05 mm tolerance
    heatmap from Fusion's solid bodies, refreshed on every save, plus translucent blue
    preview ghosts in Fusion before you commit a feature.
+7. **Fully offline and private.** Everything runs on your PC: no cloud processing, no
+   uploads, no telemetry and no account. Customer and NDA parts stay on your machine, and
+   it works the same with no internet at all.
+
+## Screenshots
+
+**Kane Clean checks every scan as it opens.** Floating dust, broken faces, pinholes and a turntable under the part are reported straight away.
+
+![Kane Clean checks every scan](docs/screenshots/01%20Kane%20Clean%20checks%20every%20scan.png)
+
+**One click cleans it.** The turntable and dust are gone; real holes and bores stay open. Every clean-up can be undone.
+
+![One click clean](docs/screenshots/03%20One%20click%20clean.png)
+
+**Cut plane, lasso, loose bits and crop** for anything else.
+
+![Cut plane](docs/screenshots/02%20Cut%20plane.png)
+
+**Auto align.** Flat faces and holes set the datum; organic parts with no flat faces are aligned on their symmetry plane.
+
+![Auto align](docs/screenshots/04%20Auto%20align.png)
+
+**Every hole and boss found and listed** (holes blue, bosses orange), ready to go to Fusion as native Hole features.
+
+![Holes and bosses found](docs/screenshots/05%20Holes%20and%20bosses%20found.png)
+
+**Click one to fly to it**, even a bore hidden inside the part.
+
+![Hidden bore highlighted](docs/screenshots/06%20Hidden%20bore%20highlighted.png)
+
+**Cut a section, get a clean sketch:** lines and arcs with real dimensions, coloured by how close they sit to the scan, sent to Fusion as a parametric sketch.
+
+![Section to fitted sketch](docs/screenshots/07%20Section%20to%20fitted%20sketch.png)
+
+**Repair with a deviation check** right where you make it: here 97 % of the part is within ±0.1 mm of the raw scan.
+
+![Repair with deviation check](docs/screenshots/08%20Repair%20with%20deviation%20check.png)
+
+**Simple or Advanced.** Simple keeps the main tools on each step; Advanced adds surfaces, loft, design intent, presets and every setting.
+
+![Advanced view](docs/screenshots/09%20Advanced%20view.png)
 
 ## Why Kanekata + Fusion
 
@@ -108,13 +158,13 @@ or a Remote Desktop session without OpenGL 3.2) instead of closing silently.
      "Windows protected your PC". Click **More info → Run anyway**. You can check the file
      against `SHA256SUMS.txt` on the release page:
      `certutil -hashfile Kanekata-Setup-1.0.0-beta.exe SHA256`.
+   - An older *ScanTrue* development install is removed automatically.
 3. Restart Fusion. The **KanekataBridge** add-in loads by itself and adds
    **Kanekata Align Mesh** to the **Mesh** tab under **Modify**.
 
 **Two ways to start:** from the desktop shortcut (then open a scan), or in Fusion select a
-mesh body and choose *Mesh → Modify → Kanekata Align Mesh*: Kanekata opens at once and
-**Fusion stays fully usable** for side-by-side modelling while you work. Either way, Kanekata
-connects to Fusion by itself; the status bar shows *Fusion: connected*.
+mesh body and choose *Mesh → Modify → Kanekata Align Mesh*. Either way, Kanekata connects to
+Fusion by itself; the status bar shows *Fusion: connected*.
 
 **Updates:** Kanekata checks GitHub for a newer release on start and shows a banner; one
 click downloads and runs the small update installer. **Uninstall:** *Settings → Apps →
@@ -122,27 +172,30 @@ Kanekata → Uninstall* (removes the program and the add-in).
 
 ## 60-second quickstart
 
-Try it with `samples/bracket_scan.ply` (Start menu → Kanekata → *Sample scans*).
+Try it with `samples/bracket_scan.stl` (Start menu → Kanekata → *Sample scans*).
 
-1. **Open** the scan (Ctrl+O) – STL, PLY or OBJ. If the turntable or putty is in it, use
-   **Crop box** first.
+1. **Open** the scan: drop it on the start screen (or press Ctrl+O) – STL, PLY or OBJ. **Kane Clean** checks it straight away;
+   if it reports dust, broken faces, pinholes or a turntable, press **Kane Clean** to fix
+   them in one click. Use the lasso (**L**), **Cut plane** or **Crop box** for anything else.
 2. **Align:** press **A** (Auto align) and **Accept**, or click three faces / holes with
    **Quick Extract** on. Right-click assigns a feature in one go.
-3. **Extract:** in step 4, press **G** (Smart grow), click a face or hole, then **Fit
+3. **Model:** in step 3, press **G** (Smart grow), click a face or hole, then **Fit
    primitive**. Press **Std** to snap a hole to a standard size. Tick **Preview in Fusion**
    to see it as a ghost first.
 4. **Push:** press **P**. The plane, hole or boss appears in Fusion's timeline as a native
    feature. For profiles, **Cut + fit sketch** gives a dimensioned, constrained sketch
    (slots and bolt circles included) with its extrude.
-5. **Verify:** model in Fusion, then press **D** (or save in Fusion with auto-sync on).
+5. **Check:** model in Fusion, then go to step 4 (Check & Export) and press **Compare with
+   Fusion**, or just press **D** (or save in Fusion with auto-sync on).
    The scan turns green where your CAD is within ±0.05 mm, warm where it is proud, cold
    where it is undercut.
 
-Press **H** any time for the key list, **F1** for the guided tour.
+Press **H** any time for the key list, **F1** for the guided tour. The **Simple /
+Advanced** switch (top right) shows just the main tools or every tool.
 
 ## Beta feedback and bug reports
 
-- **In the app:** **v1.0 Beta — Report bug** (toolbar) opens a GitHub issue already filled
+- **In the app:** **v1.3 Beta — Report bug** (toolbar) opens a GitHub issue already filled
   with the Kanekata version, Windows build, CPU, memory, OpenGL renderer and Fusion link
   state. It never sends file names or geometry, and you review it before submitting.
 - **On GitHub:** [open an issue](https://github.com/cadman86/Kanekata/issues/new). Say

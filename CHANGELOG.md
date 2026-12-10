@@ -2,6 +2,45 @@
 
 All notable changes to Kanekata. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.3.0-beta] – 2026-12-09
+
+A clearer workflow, one-click scan clean-up, and holes that arrive in Fusion as real Hole features.
+
+### Added
+- **Kane Clean** (Step 1, Prepare): every scan is checked as it opens for floating dust, duplicate vertices, zero-area and non-manifold faces, mixed-up or inside-out face directions, pinholes, scanner grain and a turntable slab. One click fixes what was found. Real holes, bores and open undersides are never filled, and light smoothing keeps the part to size. It works on the full-resolution scan and Undo clean-up brings the scan back.
+- **Clean-up tools** next to Crop box: **Lasso delete** (L, draw round what to delete; Shift keeps only what you drew round; cuts straight through, or the front side only), **Remove loose bits** (pieces under a set share of the main part) and **Cut plane** (choose the side to remove, slide the plane into place, Cut). The alignment is kept and every clean-up can be undone.
+- **Simple / Advanced view** (switch at the top right). Simple keeps the main tools on each step; Advanced shows every tool and setting. The choice is remembered.
+- **Holes as Fusion Hole features:** holes and bosses found on the part go to Fusion as native Hole features (simple or counterbore, through or blind, drill tip) placed on sketch points, with the drilling direction checked. Falls back to an extruded cut if Fusion refuses a hole.
+- **Parametric sketches:** sketches pushed to Fusion carry named, rounded dimensions (diameters, radii, lengths, positions), equal sizes are dimensioned once, sketches sit on offset construction planes, and revolve angles are named. Change a value in Fusion's Parameters and the model rebuilds.
+- **Holes on the part:** Find holes and bosses highlights them all (holes blue, bosses orange); clicking one in the list flies the view to it and shows its axis and size; the part turns see-through so a bore inside it is still visible.
+- **Smart grow control:** a strength slider (tighter or wider) and a "whole plane" option that takes every face lying in the clicked plane.
+- **Mesh colour and opacity:** pick the mesh colour (light grey by default) and set how see-through it is with the slider on the side of the view, on every step.
+- **Opening from Fusion:** a small window shows straight away while the mesh opens in Kanekata.
+- **Compare with Fusion** button at the top of Check & Export.
+- **Start screen:** open a scan, drop one on the window, try a bundled sample, or pick a recent scan.
+- **STL / OBJ units:** these files carry no units, so Kanekata guesses (mm, inch or metre) from the size and asks once; the answer can be remembered in Settings.
+- **Model tool tiles:** Section, Smart grow, Paint, Holes and STEP file as one-click tiles at the top of the Model step (Surface, Loft and Intent in Advanced).
+- **Drag and drop** a scan onto the main window to open it.
+
+### Changed
+- **Hole finding on noisy scans** is much more reliable (all six holes on the bracket sample, before only three).
+- **Auto align** turns the part over when needed so it stands on the floor instead of hanging below it.
+- **Kane Clean smoothing** is lighter and no longer hides holes; the part keeps its size.
+- **Friendlier Fusion messages:** sending holes to a design with no solid yet adds the hole sketches with one plain note instead of error boxes; a cut that has nothing to cut says why.
+- **Fusion link:** opening Kanekata again from Fusion now always links to the newest window, and a second window no longer offers to "restore" the first one's work.
+- **Steps renamed and reordered:** 1 Prepare → 2 Repair (optional) → 3 Model → 4 Check & Export. Back, Next and Ctrl+1 to Ctrl+4 follow the new order. Send to Fusion is at the bottom of every step.
+- **Deviation in Repair:** "Show deviation from the raw scan" is now under Apply this step as well, and turns on by itself after Flatten / round to fit.
+- **View quality** changes apply to the open scan straight away (before, only to the next scan opened).
+- **Auto align on organic parts:** when a part has no flat faces, Auto align now aligns it on its symmetry plane by itself.
+- Hole and boss finding now also works on CAD exports (STL from a CAD program), and on large CAD-like scans both methods are combined.
+
+### Fixed
+- Hole and boss reading: a tilted, partly scanned boss gave a wrong reading; a carburettor scan gave nonsense large bosses and missed most cylinders; the four corners of a rectangle were read as one big hole; meshes with inward-facing normals showed holes as bosses and bosses as holes; pressing Add twice added a hole twice.
+- Send to Fusion asked to align first on a part that was already aligned and unchanged.
+- Holes were not cut through sketches pushed to Fusion when the sketch was a hair off its plane.
+- The chosen mesh colour was replaced by amber or green on the Repair step after a repair.
+- Number boxes could clip their value (the loft "Sections" count, the loose-bit size and others): the arrow buttons' space was reserved twice.
+
 ## [1.2.0-beta] – 2026-12-08
 
 Speed and polish for very large scans.
