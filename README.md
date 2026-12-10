@@ -18,6 +18,11 @@ your open design, while colouring how far your CAD is from the scan. Free to use
 and no subscription, so it is fine for customer parts under NDA and for shops with no
 internet on the floor.
 
+**Not on Fusion?** Kanekata runs on its own too: align and model the scan, then use
+**Export STEP** to open the result in FreeCAD, SolidWorks, Onshape, Inventor or any other
+CAD program. The live link and timeline features are Fusion-only; the STEP file carries
+the exact geometry (sketches extruded as solids, fitted cylinders, planes and surfaces).
+
 [![Download](https://img.shields.io/github/v/release/cadman86/Kanekata?include_prereleases&label=download&color=ff7a1a)](https://github.com/cadman86/Kanekata/releases)
 [![License: Freeware](https://img.shields.io/badge/license-freeware-blue)](LICENSE.txt)
 [![Works offline](https://img.shields.io/badge/works-100%25%20offline-2ea44f)](#privacy)
@@ -73,6 +78,8 @@ internet on the floor.
 7. **Fully offline and private.** Everything runs on your PC: no cloud processing, no
    uploads, no telemetry and no account. Customer and NDA parts stay on your machine, and
    it works the same with no internet at all.
+8. **Works with any CAD through STEP.** Export STEP with exact geometry for FreeCAD,
+   SolidWorks, Onshape or any other CAD program, with or without Fusion installed.
 
 ## Screenshots
 
