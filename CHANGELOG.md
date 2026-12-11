@@ -2,6 +2,22 @@
 
 All notable changes to Kanekata. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.3.1-beta] – 2026-12-11
+
+### Fixed (found by the new accuracy tests)
+- A bore split by a cross hole, or running through a plate and a boss, was listed twice; it is one hole now.
+- The curved end of a rim or slot was offered as a part-round "hole".
+- Section sketches on grainy scans: a round bore came back as arcs and lines, and square corners got short stub lines. Now a circle and sharp corners.
+- Auto align could put a plate's top face on the floor (the plate then sat below it) when the middle of its underside was a bore.
+- Small holes on rough scans were rejected as "too rough", and a bore could go missing after Kane Clean.
+- Hole and boss axes within 1 degree of X, Y or Z go to Fusion exactly square (a scan reads them a few tenths off).
+- Clicking a face for a sketch plane on a grainy scan, on a low curved wall, or on the narrow edge of a thin sheet could give a tilted plane.
+- Smoothing of very noisy scans (and Kane Clean's smoothing) could push corners and edges out by up to 1 mm; it is now capped.
+
+### Added (tests)
+- Accuracy bank: 16 test parts with known geometry at three noise levels, scored for holes, bosses, sections, clicked planes, Auto align and Kane Clean (tests/accuracy_bank.py, tests/accuracy_report.py, tests/test_accuracy.py).
+- A stand-in for Fusion that runs the add-in's own sketch and Hole code and checks the result against the true geometry (tests/fake_adsk.py, tests/test_fusion_fake.py).
+
 ## [1.3.0-beta] – 2026-12-09
 
 A clearer workflow, one-click scan clean-up, and holes that arrive in Fusion as real Hole features.
