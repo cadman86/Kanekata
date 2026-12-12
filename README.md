@@ -1,5 +1,7 @@
 # Kanekata
 
+**English** | [日本語](README.ja.md)
+
 *矩形 — "kane", the carpenter's square, and "kata", form. Formerly ScanTrue.*
 
 ### High-Speed Reverse Engineering Co-Pilot for Autodesk® Fusion™
