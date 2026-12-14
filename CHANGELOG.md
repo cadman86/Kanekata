@@ -2,6 +2,29 @@
 
 All notable changes to Kanekata. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.4.0-beta] – 2026-12-14
+
+### Added
+- **Thread sizes for holes and bosses.** Pick a hole or boss in the list and choose what it is: the measured size, the nearest standard size, a thread or an ISO 273 clearance hole. A bore right on a tap drill is marked, for example *M6 x 1 tapped?*. A tapped hole goes to Fusion at the tap-drill size with a cosmetic Thread (M6x1 6H) on its wall. Metric coarse and common fine threads; UNC / UNF in inch mode. Nothing is rounded without it showing in the list.
+- **3D print clearance** for holes and bosses: added to plain hole diameters and taken off bosses (threads keep their size), so printed replacement parts fit first time.
+- **Correct scale…** (Prepare, clean-up): type what Kanekata measures and what the caliper reads; the scan is scaled about the design origin, so the alignment is kept. Undo clean-up brings it back.
+- **Fillet / chamfer size** (Measure menu): click a rounded or bevelled edge to read its radius or legs, the standard size and the fit RMS.
+- **Patch-over brush** (Repair, hand tools): rebuilds the surface under the brush from the scan around it, for glue blobs, cracks, dents, stickers and scanning markers. Only the brushed surface is touched.
+- **Automatic line-up when merging two scans.** The second scan is lined up by shape alone, with **Try next fit (N)** and **Pick 3 points** if it guessed wrong. Merges can now be undone with Undo clean-up.
+- **Scan quality** shown when a scan opens (clean mesh, fine, normal or rough, with the measured grain and point spacing). The sketch tolerance follows it unless you set your own.
+- Japanese README on GitHub.
+
+### Changed
+- *Merge another scan…* is also on the Prepare step's clean-up box, next to *Correct scale…*.
+- *Open* also opens a session (.kanekata) picked or dropped on the window.
+
+### Fixed (found by the new random-click and real-scan tests)
+- Holes and bosses found on one part stayed in the list after opening a session or another part, and every redraw of the view then failed. The list now clears whenever the part changes (new scan, session, clean-up, merge, scale).
+- Picking the wrong kind of file showed a programmer's error: a scan in *Open session*, a session or STEP file in *Merge another scan* or *Compare with CAD*. Each now says plainly what the file is and where to open it.
+
+### Testing
+- Every release now also runs: thousands of random clicks through the whole window (any button, menu, setting or click on the part, in any order); 23 real scans from 4 thousand to 2.3 million triangles through the full workflow; 14 awkward files (point clouds, inch parts, parts far from the origin, Japanese and Arabic file names, damaged STLs, inside-out meshes, hundreds of loose pieces).
+
 ## [1.3.1-beta] – 2026-12-11
 
 ### Fixed (found by the new accuracy tests)
