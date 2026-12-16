@@ -31,9 +31,9 @@ the exact geometry (sketches extruded as solids, fitted cylinders, planes and su
 
 <p align="center"><img src="docs/screenshots/05%20Holes%20and%20bosses%20found.png" alt="Kanekata finding every hole on a scanned bracket" width="900"></p>
 
-> **This is a beta (1.3 Beta).** It works end to end but has been tested on a limited set
+> **This is a beta (1.4 Beta).** It works end to end but has been tested on a limited set
 > of scanners and Fusion setups. Please report anything odd with the
-> **v1.3 Beta — Report bug** button in the toolbar or on the
+> **v1.4 Beta — Report bug** button in the toolbar or on the
 > [Issues](https://github.com/cadman86/Kanekata/issues) page. Test scans from Revopoint,
 > Creality, Einstar and other scanners are very welcome.
 
@@ -45,6 +45,7 @@ the exact geometry (sketches extruded as solids, fitted cylinders, planes and su
 
 ## Contents
 
+- [Why Kanekata, and not a converter?](#why-kanekata-and-not-a-mesh-to-step-converter)
 - [Screenshots](#screenshots)
 - [Why Kanekata + Fusion](#why-kanekata--fusion)
 - [System requirements](#system-requirements)
@@ -55,6 +56,28 @@ the exact geometry (sketches extruded as solids, fitted cylinders, planes and su
 - [Privacy](#privacy) · [License](#license) · [Trademarks](#trademarks) · [Disclaimer](#disclaimer)
 
 ---
+
+## Why Kanekata, and not a mesh-to-STEP converter?
+
+There are plenty of free tools that turn an STL into a STEP file in one go, and they do
+that job well: a clean mesh of a simple part goes in, a solid comes out. Kanekata solves a
+different problem: getting a real, noisy scan from a consumer scanner into a model you can
+edit, with the sizes the part was designed to.
+
+| | One-shot mesh → STEP converters | Paid scan-to-CAD suites | **Kanekata** |
+|---|---|---|---|
+| **Price** | Free | Paid licence or subscription | **Free** |
+| **What you get** | A fixed solid with no history | A model in their own program, then exported | **Native Fusion timeline:** dimensioned sketches, Hole features with real threads, named parameters you can change |
+| **Noisy consumer scans** | Often fall back to triangles, or refuse | Yes | **Yes:** Kane Clean, scan quality check, fit tolerances that follow the scan |
+| **Alignment, clean-up, two scans** | The mesh must already be clean and in place | Yes | **Yes:** auto align, 3-2-1 datums, lasso and cut plane, two-scan merge that lines itself up, scale correction |
+| **Design intent** (M6 tapped, R3 fillet, square faces) | Measured values, as found | Yes | **Yes:** standard sizes, threads, ISO clearance holes, fillet and chamfer gauge, squaring to 0/45/90° |
+| **Checking the result** | A report at best | Yes | **Live deviation heatmap** of your Fusion bodies against the scan |
+| **Control** | One click: take it or leave it | Full | **Every fit shown with its error before it goes to Fusion;** every step can be undone |
+| **Offline** | Usually | Some need an account or online licence | **100% offline,** no account |
+
+In short: if a converter gives you the part you need, use it. When it does not, or when
+the part has to be changed afterwards, Kanekata is the free way to rebuild it properly in
+Fusion.
 
 ## Standout features
 
@@ -80,7 +103,11 @@ the exact geometry (sketches extruded as solids, fitted cylinders, planes and su
 7. **Fully offline and private.** Everything runs on your PC: no cloud processing, no
    uploads, no telemetry and no account. Customer and NDA parts stay on your machine, and
    it works the same with no internet at all.
-8. **Works with any CAD through STEP.** Export STEP with exact geometry for FreeCAD,
+8. **Threads, print fit and fillet sizes.** Pick the real size of a hole: a tapped
+thread (goes to Fusion with its Thread), an ISO clearance hole, or the measured value;
+add a clearance for 3D-printed parts; click a rounded edge to read its fillet radius or
+chamfer.
+9. **Works with any CAD through STEP.** Export STEP with exact geometry for FreeCAD,
    SolidWorks, Onshape or any other CAD program, with or without Fusion installed.
 
 ## Screenshots
@@ -157,7 +184,7 @@ or a Remote Desktop session without OpenGL 3.2) instead of closing silently.
 
 ## Install
 
-1. Download **`Kanekata-Setup-1.0.0-beta.exe`** from
+1. Download **`Kanekata-Setup-1.4.0-beta.exe`** from
    [Releases](https://github.com/cadman86/Kanekata/releases). Everything is inside:
    Python, libraries, the program, the Fusion add-in and two sample scans. No internet is
    needed during the install.
@@ -166,7 +193,7 @@ or a Remote Desktop session without OpenGL 3.2) instead of closing silently.
    - **SmartScreen:** the beta installers are not code-signed, so Windows may say
      "Windows protected your PC". Click **More info → Run anyway**. You can check the file
      against `SHA256SUMS.txt` on the release page:
-     `certutil -hashfile Kanekata-Setup-1.0.0-beta.exe SHA256`.
+     `certutil -hashfile Kanekata-Setup-1.4.0-beta.exe SHA256`.
    - An older *ScanTrue* development install is removed automatically.
 3. Restart Fusion. The **KanekataBridge** add-in loads by itself and adds
    **Kanekata Align Mesh** to the **Mesh** tab under **Modify**.
@@ -204,7 +231,7 @@ Advanced** switch (top right) shows just the main tools or every tool.
 
 ## Beta feedback and bug reports
 
-- **In the app:** **v1.3 Beta — Report bug** (toolbar) opens a GitHub issue already filled
+- **In the app:** **v1.4 Beta — Report bug** (toolbar) opens a GitHub issue already filled
   with the Kanekata version, Windows build, CPU, memory, OpenGL renderer and Fusion link
   state. It never sends file names or geometry, and you review it before submitting.
 - **On GitHub:** [open an issue](https://github.com/cadman86/Kanekata/issues/new). Say
