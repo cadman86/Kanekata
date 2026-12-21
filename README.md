@@ -29,6 +29,7 @@ the exact geometry (sketches extruded as solids, fitted cylinders, planes and su
 and point clouds (ASC, XYZ, PTS, TXT, point-only PLY), which are meshed as they open.
 
 [![Download](https://img.shields.io/github/v/release/cadman86/Kanekata?include_prereleases&label=download&color=ff7a1a)](https://github.com/cadman86/Kanekata/releases)
+[![Downloads](https://img.shields.io/github/downloads/cadman86/Kanekata/total?label=downloads&color=ff7a1a)](https://github.com/cadman86/Kanekata/releases)
 [![License: Freeware](https://img.shields.io/badge/license-freeware-blue)](LICENSE.txt)
 [![Works offline](https://img.shields.io/badge/works-100%25%20offline-2ea44f)](#privacy)
 
@@ -49,6 +50,7 @@ and point clouds (ASC, XYZ, PTS, TXT, point-only PLY), which are meshed as they 
 ## Contents
 
 - [Why Kanekata, and not a converter?](#why-kanekata-and-not-a-mesh-to-step-converter)
+- [FAQ](#faq)
 - [Screenshots](#screenshots)
 - [Why Kanekata + Fusion](#why-kanekata--fusion)
 - [System requirements](#system-requirements)
@@ -81,6 +83,20 @@ edit, with the sizes the part was designed to.
 In short: if a converter gives you the part you need, use it. When it does not, or when
 the part has to be changed afterwards, Kanekata is the free way to rebuild it properly in
 Fusion.
+
+## FAQ
+
+**Is Kanekata open source?** No. It is free to use, for personal and commercial work, but
+the source code is not published. This repository holds the installers (under
+[Releases](https://github.com/cadman86/Kanekata/releases)), the documentation, the
+changelog and the issue tracker. See [License](#license).
+
+**Does it run on Mac or Linux?** Not yet: Windows 10 / 11, 64-bit only (see
+[System requirements](#system-requirements)).
+
+**Which scanners does it work with?** Any scanner or app that exports one of the file types
+above: STL, PLY, OBJ, 3MF, GLB / glTF, OFF or an ASC / XYZ / PTS point cloud. Reports from
+your scanner are welcome in [Discussions](https://github.com/cadman86/Kanekata/discussions).
 
 ## Standout features
 
