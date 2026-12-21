@@ -10,8 +10,8 @@
 thousands for standalone enterprise reverse-engineering suites.*
 
 **Kanekata for Autodesk Fusion** runs side by side with Fusion (Personal, Commercial or
-Education) over a live local bridge. It turns multi-million-triangle `.stl`, `.ply` and
-`.obj` scans into native, editable timeline features: it aligns the scan to a proper
+Education) over a live local bridge. It turns multi-million-triangle scans (`.stl`, `.ply`,
+`.obj`, `.3mf`, `.glb`, or a raw point cloud) into native, editable timeline features: it aligns the scan to a proper
 datum, fits the exact geometry under it and pushes sketches and features straight into
 your open design, while colouring how far your CAD is from the scan. Free to use
 (freeware).
@@ -24,6 +24,9 @@ internet on the floor.
 **Export STEP** to open the result in FreeCAD, SolidWorks, Onshape, Inventor or any other
 CAD program. The live link and timeline features are Fusion-only; the STEP file carries
 the exact geometry (sketches extruded as solids, fitted cylinders, planes and surfaces).
+
+**Opens:** STL, PLY, OBJ, 3MF, GLB / glTF (phone and photogrammetry apps) and OFF meshes,
+and point clouds (ASC, XYZ, PTS, TXT, point-only PLY), which are meshed as they open.
 
 [![Download](https://img.shields.io/github/v/release/cadman86/Kanekata?include_prereleases&label=download&color=ff7a1a)](https://github.com/cadman86/Kanekata/releases)
 [![License: Freeware](https://img.shields.io/badge/license-freeware-blue)](LICENSE.txt)
@@ -184,7 +187,7 @@ or a Remote Desktop session without OpenGL 3.2) instead of closing silently.
 
 ## Install
 
-1. Download **`Kanekata-Setup-1.4.0-beta.exe`** from
+1. Download **`Kanekata-Setup-1.4.1-beta.exe`** from
    [Releases](https://github.com/cadman86/Kanekata/releases). Everything is inside:
    Python, libraries, the program, the Fusion add-in and two sample scans. No internet is
    needed during the install.
@@ -193,7 +196,7 @@ or a Remote Desktop session without OpenGL 3.2) instead of closing silently.
    - **SmartScreen:** the beta installers are not code-signed, so Windows may say
      "Windows protected your PC". Click **More info → Run anyway**. You can check the file
      against `SHA256SUMS.txt` on the release page:
-     `certutil -hashfile Kanekata-Setup-1.4.0-beta.exe SHA256`.
+     `certutil -hashfile Kanekata-Setup-1.4.1-beta.exe SHA256`.
    - An older *ScanTrue* development install is removed automatically.
 3. Restart Fusion. The **KanekataBridge** add-in loads by itself and adds
    **Kanekata Align Mesh** to the **Mesh** tab under **Modify**.
@@ -210,7 +213,7 @@ Kanekata → Uninstall* (removes the program and the add-in).
 
 Try it with `samples/bracket_scan.stl` (Start menu → Kanekata → *Sample scans*).
 
-1. **Open** the scan: drop it on the start screen (or press Ctrl+O) – STL, PLY or OBJ. **Kane Clean** checks it straight away;
+1. **Open** the scan: drop it on the start screen (or press Ctrl+O) – STL, PLY, OBJ, 3MF, GLB / glTF or OFF, or an ASC / XYZ / PTS point cloud. **Kane Clean** checks it straight away;
    if it reports dust, broken faces, pinholes or a turntable, press **Kane Clean** to fix
    them in one click. Use the lasso (**L**), **Cut plane** or **Crop box** for anything else.
 2. **Align:** press **A** (Auto align) and **Accept**, or click three faces / holes with
