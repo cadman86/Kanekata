@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question about using Kanekata (English / 日本語)
+    url: https://github.com/cadman86/Kanekata/discussions/categories/q-a
+    about: Ask in Discussions Q&A, so the answer helps others too.
+  - name: Show a part you rebuilt
+    url: https://github.com/cadman86/Kanekata/discussions/categories/show-your-part
+    about: Post the scan and the CAD you got from it.
