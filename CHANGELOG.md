@@ -2,6 +2,17 @@
 
 All notable changes to Kanekata. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.4.1-beta] – 2026-12-18
+
+### Added
+- **More file types.** GLB / glTF from phone and photogrammetry scanning apps (read as metres, the glTF unit, so no question is asked), OFF, and point clouds: ASC, XYZ, PTS and TXT text files and PLY files with points only. A point cloud is turned into a closed surface when it opens. Opening, drag and drop, Merge another scan and Compare with CAD all take the new types; 3MF now works in Merge and Compare too.
+
+### Fixed
+- **Undo (Ctrl+Z) did not undo a lasso cut** or any other clean-up (crop, cut plane, loose bits, Kane Clean, scale correction, merge); only the *Undo clean-up* button did. Ctrl+Z now steps back through clean-ups in order with other edits.
+- **CAD exports looked low quality:** big flat facets were shaded with normals bent by small steep facets at their corners. Flat faces now shade flat; scans look as before.
+- **Clicking a face of a CAD export picked the wrong thing:** a side of a board could pick its top or bottom, or a spread of facets round it. Flat faces of a CAD export are now picked exactly.
+- **A small flat face came out tilted** (13.5° on a reported part) when used for alignment: its plane was fitted over the sloping faces round it. A CAD export's flat face now gives its exact plane, however few facets it has.
+
 ## [1.4.0-beta] – 2026-12-14
 
 ### Added
