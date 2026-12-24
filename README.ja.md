@@ -55,7 +55,7 @@ STL を一発で STEP に変換する無料ツールは数多くあり、その�
 
 | 項目 | 最低 | 推奨（200万三角形以上のスキャン） |
 |---|---|---|
-| OS | Windows 10 64ビット（1903以降） | Windows 10 / 11 64ビット |
+| OS | Windows 10 64ビット（1903以降）、または Linux x86-64（glibc 2.29 以降：Ubuntu 20.04、Debian 11、Fedora 30 以降） | Windows 10 / 11 64ビット |
 | CAD | Autodesk Fusion（Personal / Commercial / Education） | 最新の Fusion |
 | CPU | 4コア x86-64（Core i5 / Ryzen 5） | 6コア以上 |
 | メモリ | 8 GB | 16〜32 GB |
@@ -67,6 +67,8 @@ STL を一発で STEP に変換する無料ツールは数多くあり、その�
 
 ## インストール
 
+### Windows
+
 1. [Releases](https://github.com/cadman86/Kanekata/releases) から最新の **`Kanekata-Setup-（バージョン）.exe`** をダウンロードします。Python、ライブラリ、本体、Fusion アドイン、サンプルスキャンがすべて入っており、インストール中にネット接続は不要です。
 2. 実行します。Windows のユーザー単位（`%LOCALAPPDATA%\Programs\Kanekata`）にインストールされ、管理者権限は不要です。
    - **SmartScreen の警告について：** ベータ版のインストーラーにはコード署名がないため、「Windows によって PC が保護されました」と表示されることがあります。**詳細情報 → 実行** を押してください。リリースページの `SHA256SUMS.txt` と照合すれば、ファイルが本物か確認できます：
@@ -76,6 +78,19 @@ STL を一発で STEP に変換する無料ツールは数多くあり、その�
 **起動方法は2通り：** デスクトップのショートカットから起動してスキャンを開くか、Fusion でメッシュボディを選んで *メッシュ → 修正 → Kanekata Align Mesh* を選びます。どちらでも Fusion に自動で接続し、ステータスバーに *Fusion: connected* と表示されます。
 
 **アップデート：** 起動時に GitHub で新しいリリースを確認し、あればバナーを表示します。ワンクリックで小さな更新インストーラーを実行できます。**アンインストール：** *設定 → アプリ → Kanekata → アンインストール*（本体とアドインを削除します）。
+
+### Linux（ベータ）
+
+1. [Releases](https://github.com/cadman86/Kanekata/releases) から **`Kanekata-（バージョン）-x86_64.AppImage`** をダウンロードします。Python、ライブラリ、本体がすべて入っており、システムには何もインストールされません。
+2. 実行権限を付けて起動します：
+   ```sh
+   chmod +x Kanekata-*-x86_64.AppImage
+   ./Kanekata-*-x86_64.AppImage
+   ```
+   Ubuntu 22.04 以降では `libfuse2` が必要です（`sudo apt install libfuse2`）。または `--appimage-extract-and-run` を付けて起動してください。
+3. Linux では Fusion が動かないため、ライブリンクはありません（ステータスバーに *Standalone* と表示）。Kanekata でモデリングし、**Export STEP** で FreeCAD、Onshape などの CAD に読み込んでください。
+
+**アップデート：** AppImage ファイルをその場で置き換えて再起動します。**アンインストール：** ファイルを削除するだけです（設定は `~/.config/Kanekata` と `~/.local/share/Kanekata`）。
 
 ## 60秒クイックスタート
 
