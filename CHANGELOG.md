@@ -2,6 +2,41 @@
 
 All notable changes to Kanekata. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.4.2-beta] – 2026-12-24
+
+### Added
+- **Linux version** (beta): one AppImage for x86-64 distributions with glibc 2.29 or newer (Ubuntu 20.04+, Debian 11+, Fedora 30+ and their relatives). Download, make it executable, run. Autodesk Fusion does not run on Linux, so there is no live link: Kanekata runs standalone and *Export STEP* takes the result to FreeCAD, Onshape or another CAD program. Updates replace the AppImage in place.
+
+### Fixed
+- **3MF files did not open** in the Windows build: the 3MF reader needed a library that is not bundled. Kanekata now reads 3MF itself, including multi-object projects from Bambu Studio, PrusaSlicer and Orca Slicer, object transforms, and files saved in inches or other units.
+- **Fillet / chamfer gauge** could fail with a technical message when the section ended right at the clicked spot.
+- Errors inside the maths libraries were shown as hints instead of with the error report, so they went unreported. They now open the report window.
+- A batch run (`--no-gui`) to a folder that cannot be written now stops at once with a plain message instead of failing after the alignment.
+- Kanekata keeps working when the user profile cannot be written (settings and autosave go to a temporary folder).
+- **Damaged files** (a cut-off download, a broken export) of every type now give one plain message saying the file is damaged or incomplete, instead of a crash report or a technical error. A missing or empty file, and a glTF whose separate .bin file is missing, are named as such.
+- **Open session** on a file that is not a session (or a damaged one) now says so instead of showing a crash report.
+- **Point clouds with a decimal comma** (`12,5;3,25;8,0` or `12,5 3,25 8,0`, as European scanner software writes them) were read as wrong points. The format is now detected.
+- **Compare with CAD** could not open 3MF files.
+- **Very large scans:** before opening a scan that may not fit in the free memory, Kanekata now says how much it needs and lets you close other programs first (Linux used to stop the program without a word).
+- **Side panel cut off on the right** on some displays: it was sized for the first page only. It now fits the widest page.
+- A damaged settings file, recent-files list or autosave note no longer stops the start-up.
+- Batch runs: a wrong `--frame`, `--angle`, `--ransac-thresh` or output file type is reported at once in plain words.
+- Linux: controls that only work with the Fusion link are hidden, and the Model tools say where their results go (STEP file, SVG).
+- **Big sketches froze the window:** every loop of a section sketch was drawn on its own, so a plate with hundreds of holes took seconds per redraw and a large grainy part could hang for many minutes. Sketches now draw as one, and the sketch tolerance grows with the grain of a very rough scan.
+- **Undo clean-up after opening a session** brought back the scan that was open before it.
+- **Ctrl+Z and clean-ups:** a View quality change is now undone in its turn, clean-ups stay reachable after long edit histories, and Ctrl+Y redoes an undone clean-up.
+- **Point clouds with stray points** (reflections, background, turntable) were stretched over metres of empty space. Stray points are now dropped before the surface is made, and the surface detail follows the point spacing.
+- **Bent tubes, rings and handles** were listed as straight bosses (with a thread suggested). A bend in the centre line now rules them out.
+- **Memory spike on CAD exports** with large fans of thin triangles (end caps): the shading could take hundreds of MB to several GB. It is now worked out in small batches and stays under about 200 MB.
+- **Scan quality read too rough** on some files (an inside-out scan, some STLs): it was measured on the simplified working copy. It is now measured on the scan itself.
+- A scan far from the origin now gets a note that an STL loses precision there.
+- **Very small parts** (under 20 mm across): holes were missed and the sketch tolerance was far too coarse for the part, because several limits were fixed in millimetres. Holes are now searched on a copy scaled to 100 mm, the scan quality and sketch tolerance are judged relative to the part's size, and small sizes are no longer rounded up to D0.2.
+
+### Changed
+- Point clouds open several times faster: the normals are turned with a spanning tree over the point graph (a 30,000-point cloud went from about 55 s to 3 s).
+- Merge another scan lines up about a third faster (only the most promising starting poses get the full check).
+- Auto align on a part with no flat faces (symmetry plane) is about three times faster.
+
 ## [1.4.1-beta] – 2026-12-18
 
 ### Added
