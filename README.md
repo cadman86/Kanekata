@@ -91,8 +91,9 @@ the source code is not published. This repository holds the installers (under
 [Releases](https://github.com/cadman86/Kanekata/releases)), the documentation, the
 changelog and the issue tracker. See [License](#license).
 
-**Does it run on Mac or Linux?** Not yet: Windows 10 / 11, 64-bit only (see
-[System requirements](#system-requirements)).
+**Does it run on Mac or Linux?** Linux: yes, as a beta AppImage for x86-64 distributions
+(see [Linux](#linux-beta)); there the program runs standalone and *Export STEP* takes the
+result to your CAD program, because Fusion does not run on Linux. Mac: not yet.
 
 **Which scanners does it work with?** Any scanner or app that exports one of the file types
 above: STL, PLY, OBJ, 3MF, GLB / glTF, OFF or an ASC / XYZ / PTS point cloud. Reports from
@@ -184,7 +185,7 @@ manual route.*
 
 | Component | Minimum | Recommended (2M+ triangle scans) |
 |---|---|---|
-| OS | Windows 10, 64-bit, build 1903 or newer | Windows 10 / 11, 64-bit |
+| OS | Windows 10, 64-bit, build 1903 or newer; or Linux x86-64 with glibc 2.29+ (Ubuntu 20.04, Debian 11, Fedora 30 or newer) | Windows 10 / 11, 64-bit |
 | CAD host | Autodesk Fusion (Personal, Commercial or Education) | Latest Fusion release |
 | CPU | 4-core x86-64 (Intel Core i5 / AMD Ryzen 5) | 6+ cores (Core i7/i9, Ryzen 7/9) |
 | RAM | 8 GB (scans up to ~500k triangles next to Fusion) | 16–32 GB (3M+ triangle scans next to Fusion) |
@@ -203,7 +204,9 @@ or a Remote Desktop session without OpenGL 3.2) instead of closing silently.
 
 ## Install
 
-1. Download **`Kanekata-Setup-1.4.1-beta.exe`** from
+### Windows
+
+1. Download **`Kanekata-Setup-1.4.2-beta.exe`** from
    [Releases](https://github.com/cadman86/Kanekata/releases). Everything is inside:
    Python, libraries, the program, the Fusion add-in and two sample scans. No internet is
    needed during the install.
@@ -212,7 +215,7 @@ or a Remote Desktop session without OpenGL 3.2) instead of closing silently.
    - **SmartScreen:** the beta installers are not code-signed, so Windows may say
      "Windows protected your PC". Click **More info → Run anyway**. You can check the file
      against `SHA256SUMS.txt` on the release page:
-     `certutil -hashfile Kanekata-Setup-1.4.1-beta.exe SHA256`.
+     `certutil -hashfile Kanekata-Setup-1.4.2-beta.exe SHA256`.
    - An older *ScanTrue* development install is removed automatically.
 3. Restart Fusion. The **KanekataBridge** add-in loads by itself and adds
    **Kanekata Align Mesh** to the **Mesh** tab under **Modify**.
@@ -224,6 +227,26 @@ Fusion by itself; the status bar shows *Fusion: connected*.
 **Updates:** Kanekata checks GitHub for a newer release on start and shows a banner; one
 click downloads and runs the small update installer. **Uninstall:** *Settings → Apps →
 Kanekata → Uninstall* (removes the program and the add-in).
+
+### Linux (beta)
+
+1. Download **`Kanekata-1.4.2-beta-x86_64.AppImage`** from
+   [Releases](https://github.com/cadman86/Kanekata/releases). It holds Python, the
+   libraries and the program; nothing is installed system-wide.
+2. Make it executable and run it:
+   ```sh
+   chmod +x Kanekata-1.4.2-beta-x86_64.AppImage
+   ./Kanekata-1.4.2-beta-x86_64.AppImage
+   ```
+   Ubuntu 22.04 and newer need `libfuse2` (`sudo apt install libfuse2`), or start it with
+   `--appimage-extract-and-run`.
+3. Fusion does not run on Linux, so there is no live link: the status bar shows
+   *Standalone*. Model in Kanekata and use **Export STEP** to open the result in FreeCAD,
+   Onshape or another CAD program.
+
+On a Wayland desktop Kanekata runs through XWayland (the 3D view uses OpenGL via GLX).
+**Updates** replace the AppImage in place and restart it. **Uninstall:** delete the file;
+settings are in `~/.config/Kanekata` and `~/.local/share/Kanekata`.
 
 ## 60-second quickstart
 
