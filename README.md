@@ -230,13 +230,13 @@ Kanekata → Uninstall* (removes the program and the add-in).
 
 ### Linux (beta)
 
-1. Download **`Kanekata-1.4.2-beta-x86_64.AppImage`** from
+1. Download **`Kanekata-1.4.3-beta-x86_64.AppImage`** from
    [Releases](https://github.com/cadman86/Kanekata/releases). It holds Python, the
    libraries and the program; nothing is installed system-wide.
 2. Make it executable and run it:
    ```sh
-   chmod +x Kanekata-1.4.2-beta-x86_64.AppImage
-   ./Kanekata-1.4.2-beta-x86_64.AppImage
+   chmod +x Kanekata-1.4.3-beta-x86_64.AppImage
+   ./Kanekata-1.4.3-beta-x86_64.AppImage
    ```
    Ubuntu 22.04 and newer need `libfuse2` (`sudo apt install libfuse2`), or start it with
    `--appimage-extract-and-run`.

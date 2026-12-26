@@ -2,6 +2,11 @@
 
 All notable changes to Kanekata. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.4.3-beta] – 2026-12-26 (Linux only)
+
+### Fixed
+- **Linux: Kanekata did not start on some systems** ("no Qt platform plugin could be initialized"): the AppImage relied on an X11 library (libxcb-xkb) that not every distribution installs. It is now in the AppImage, with two more that minimal systems may lack. Nothing else changed since 1.4.2-beta, and the Windows version stays at 1.4.2-beta.
+
 ## [1.4.2-beta] – 2026-12-24
 
 ### Added
