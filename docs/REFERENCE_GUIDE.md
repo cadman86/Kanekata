@@ -1,4 +1,4 @@
-# Kanekata 1.2.0-beta – Reference Guide
+# Kanekata 1.5.0-beta – Reference Guide
 
 This guide is organised by task. It is also inside the program: **Help → Reference Guide**
 (works offline). For the Fusion add-in in detail see [FUSION_ADDIN.md](FUSION_ADDIN.md).
@@ -23,10 +23,18 @@ save. You can jump between them at any time (Ctrl+1 … Ctrl+4). *Back*, *Next* 
 to Fusion* stay at the bottom of the panel on every step.
 
 **Start screen.** Started without a scan, Kanekata opens on a start screen: drop a scan
-on it (STL, PLY or OBJ), press **Open a scan…**, try one of the sample scans, or
+on it, press **Open a scan…**, try one of the sample scans, or
 double-click a recent scan. A scan can also be dropped onto the main window at any time.
 
-**Units of STL and OBJ files.** These formats do not record a unit, so Kanekata asks which
+**File types.** Meshes: STL, PLY, OBJ, 3MF, GLB / glTF (phone and photogrammetry apps)
+and OFF. Point clouds: ASC, XYZ, PTS and TXT text files (x y z on each line; extra
+columns such as normals, colour or intensity are skipped) and PLY files with points but no
+faces. A point cloud is turned into a closed surface when it opens (this takes from a few
+seconds to about a minute for a million points); very dense clouds are thinned evenly first.
+The surface rounds sharp edges slightly, so for the best detail export a mesh from the
+scanner software if it offers one.
+
+**Units of STL and OBJ files.** STL, OBJ, OFF and the text point-cloud formats do not record a unit, so Kanekata asks which
 one the file is in (millimetres, centimetres, metres or inches), shows the size the part
 would have in each, and suggests the likeliest. Tick *Don't ask again* to always use that
 unit; *Settings → STL / OBJ units* brings the question back. Scans sent from Fusion are
@@ -107,6 +115,13 @@ full-resolution scan, the working copy is rebuilt straight away, and **Undo clea
 brings the scan back as it was. Scans over 2 million triangles are checked on the working
 copy so opening stays quick; the fix itself always works on the full scan.
 
+**Scan quality.** Under the Kane Clean result Kanekata shows how grainy the scan is, measured
+on the scan itself: *clean mesh* (a CAD export or an already smoothed mesh), *fine*,
+*normal* or *rough*, with the grain (scatter about the true surface) and the point spacing.
+The sketch tolerance follows it: 0.1 mm for clean meshes, 0.15 fine, 0.2 normal, 0.25
+rough. It is only changed while it is still the default; a tolerance you set yourself in
+Settings is kept.
+
 **Clean up (crop, lasso, loose bits, plane cut).** Use these for anything Kane Clean
 leaves. Every one works on the full-resolution scan, keeps the alignment, and can be
 undone with **Undo clean-up**. They work on the raw scan, before step 2 repairs.
@@ -122,6 +137,19 @@ undone with **Undo clean-up**. They work on the raw scan, before step 2 repairs.
 - **Cut plane**: shows an orange plane. Choose the side to remove (below, above, ±X, ±Y,
   or the side facing you), slide the plane into place, then press **Cut**. The arrow
   points at what is removed.
+- **Correct scale…**: scanners can read a few tenths of a percent large or small. Measure
+  a length, wall or hole on the scan (Measure menu), measure the same on the part with a
+  caliper and type both; the scan is scaled to match about the design origin, so the
+  alignment stays exactly where it was. A long outside length gives the best result.
+  More than 20 % is refused as a typing mistake.
+- **Merge another scan…** (also *Merge scan* in the toolbar): for a part scanned in two
+  set-ups, top then bottom. Kanekata lines the second scan up with the first by shape
+  alone (no points to click) and shows it in blue with the gap and the overlap. **Try
+  next fit (N)** shows the next best line-up if it sits wrong (a symmetric part can match
+  more than one way); **Pick 3 points** lines them up by clicking three matching spots on
+  each instead. **Merge** joins them: where the scans overlap the first is kept, so there
+  is no double skin. Close the seam in Repair (Watertight / Poisson). **Undo clean-up**
+  brings back the single scan.
 
 **Scan type preset.** Sets crease angle, sketch tolerance and repair defaults for
 *Machined*, *Organic* or *Damaged* scans (see section 4).
@@ -163,8 +191,15 @@ stack and can be undone (**Undo last step**). They are replayed on the full mesh
 | Flatten / Round to Fit | Makes flat faces truly flat and holes truly round |
 
 **Hand tools (optional):** *Brush edit* (paint, then **Delete painted** or **Smooth
-painted**), *Fill picked holes*, and the *Smoothing brush*. A ring shows the brush size;
-Ctrl + wheel resizes it.
+painted**), *Fill picked holes* (curved or flat), and the brush, which has two kinds:
+- **Smooth** evens out scanner grain under the brush.
+- **Patch over** rebuilds the surface under the brush from the scan round it: brush over a
+  glue blob, a crack, a dent, a sticker edge or a scanning marker and the part's own shape
+  carries on across it. Only the surface you brush is touched, not the far side of a thin
+  wall.
+
+A ring shows the brush size; Ctrl + wheel resizes it. Every stroke is a step (Undo removes
+it) and is replayed on the full scan.
 
 ### 3.3 Step 3 – Model: 3D primitives and design intent
 
@@ -188,6 +223,17 @@ until you push.
 
 **Holes and bosses.** **Find holes and bosses** lists every round feature with its size;
 tick the ones you want and **Add ticked as features**.
+- **Size**: pick a hole or boss in the list to see what it can be: the measured size, the
+  nearest standard size (chosen unless you pick another), a thread, or an ISO 273
+  clearance hole for a screw (close, medium or loose). A scanner cannot see thread crests,
+  so a tapped M6 hole reads as a bore near its 5.0 mm tap drill; when a bore sits right on a
+  tap drill the list says *M6 x 1 tapped?*. Choosing *Tapped M6 x 1* sends a Fusion Hole at
+  the tap-drill size with a Thread (M6x1 6H, cosmetic, full length) on its wall. Metric
+  coarse and common fine threads, and UNC / UNF in inch mode, are known. A boss can be a
+  bolt or stud thread (sized to the major diameter).
+- **3D print clearance**: for parts you will print, this is added to every plain hole's
+  diameter and taken off every boss, so pins and screws fit first time (0.1 to 0.3 mm
+  suits most FDM printers). Threads keep their size.
 
 **Design intent (whole part).** **Apply to all sketches**:
 - squares planes and axes within 2° to 0/45/90° of the datums;
@@ -256,6 +302,35 @@ within tolerance, the share of the scan modelled, the worst proud and undercut v
 the RMS.
 
 ---
+
+### 3.8 Fusion or FreeCAD
+
+The box in the status bar picks the CAD program Kanekata pushes to; it switches by itself
+when only the other one is running. **Settings > CAD connections** installs or updates the
+add-in for each program found on the computer. Restart Fusion or FreeCAD afterwards.
+
+- **Push to Fusion / Push to FreeCAD** (bottom of the panel) adds everything that is not
+  there yet. It only shows when there is something new and the program is connected.
+- In **FreeCAD** (1.0 and newer, Windows and Linux) the parts arrive in the open document:
+  constrained sketches, extrusions, revolves and lofts, holes and counterbores cut into the
+  solid, fillets and chamfers, datum planes, axes and points, and surfaces. A push is one
+  Undo step. FreeCAD has no cosmetic threads: a tapped hole is drilled at the tap size.
+  *Tools > Reconnect to Kanekata* restores a lost link.
+
+### 3.9 Measure
+
+The **Measure** menu works on the part as shown, on any step; **Esc** ends measuring.
+*Distance between two points*, *Wall thickness at a point*, *Diameter of a hole / boss*,
+*Angle between two flat faces*, the GD&T checks, the wall-thickness map and 2D Measure.
+
+**Fillet / chamfer size.** Click the middle of a rounded or bevelled edge. Kanekata finds
+the edge direction, cuts across it in five places and fits the walls and the blend between
+them: a fillet as an arc tangent to both walls (its radius), a chamfer as a straight bevel
+(its legs; *x 45 deg* when they are equal on a square edge). The reading shows the size,
+the standard size it rounds to (steps of 0.25 mm, 0.1 mm under 1 mm, 1/64 in in inch mode)
+and the fit RMS. A blend only a few scan triangles wide is marked *approximate*: it is
+near what the scanner can resolve. On flat faces or a sharp edge it says so instead of
+guessing.
 
 ## 4. Scan-type presets and tolerances
 
@@ -344,7 +419,7 @@ Graphics*.
 **Recovering work.** After a crash, Kanekata offers the autosave on the next start.
 Sessions are in your `.kanekata` files; the autosave lives in `%LOCALAPPDATA%\Kanekata`.
 
-**Reporting a bug.** Use **v1.3 Beta — Report bug** in the toolbar. It opens a GitHub
+**Reporting a bug.** Use **v1.5 Beta — Report bug** in the toolbar. It opens a GitHub
 issue with the version and system details filled in (no file names or geometry). Attach
 a scan if you can share it, and name the scanner.
 
@@ -354,8 +429,8 @@ a scan if you can share it, and name the scanner.
 
 | Component | Minimum | Recommended (2M+ triangle scans) |
 |---|---|---|
-| OS | Windows 10, 64-bit, build 1903 or newer | Windows 10 / 11, 64-bit |
-| CAD host | Autodesk Fusion (Personal, Commercial or Education) | Latest Fusion release |
+| OS | Windows 10, 64-bit, build 1903 or newer; or Linux x86-64 with glibc 2.29 or newer | Windows 10 / 11, 64-bit |
+| CAD program | Autodesk Fusion (Personal, Commercial or Education) or FreeCAD 1.0 | Latest Fusion or FreeCAD release |
 | CPU | 4-core x86-64 (Intel Core i5 / AMD Ryzen 5) | 6+ cores (Core i7/i9, Ryzen 7/9) |
 | RAM | 8 GB (scans up to ~500k triangles next to Fusion) | 16–32 GB (3M+ triangle scans next to Fusion) |
 | Graphics | OpenGL 3.2+ (dedicated or modern integrated GPU) | Dedicated GPU (GTX 1660 / RTX 3060 or better) |
