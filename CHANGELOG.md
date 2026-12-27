@@ -2,6 +2,63 @@
 
 All notable changes to Kanekata. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+## [1.5.0-beta] – 2026-12-27
+
+### Added
+- **FreeCAD live link** (FreeCAD 1.0 and newer, Windows and Linux). A FreeCAD add-on builds what Kanekata pushes in the open document: constrained sketches, extrusions, revolves and lofts, holes drilled into the solid (counterbore and drill point included), fillets and chamfers, datum planes, axes and points, B-spline surfaces, the scan mesh and preview ghosts. *Compare with FreeCAD* pulls FreeCAD's solids back for the deviation map. Each push is one Undo step. The add-on loads with FreeCAD (tested with 1.0.2 and 26.3) and puts *Kanekata link status* and *Reconnect to Kanekata* in the Tools menu.
+- **Choose the CAD program** in the status bar (Fusion or FreeCAD). Buttons and messages name the chosen program, and Kanekata switches to whichever one connects when the chosen one is not running. Both can be connected at once.
+- **Settings > CAD connections** shows which CAD programs are found and installs or updates their add-ins. The Windows installer ticks the Fusion and FreeCAD add-ins only when the program is on the computer, and the uninstaller removes both.
+
+### Changed
+- **Huge scans show at once:** a scan of over 1.5 million triangles opens with a rough view in a few seconds (an 8-million-triangle STL: about 6 s instead of about 30 s) and is refined to the chosen view quality straight after; the view can be turned meanwhile.
+- **Changing the view quality keeps your work:** sketches, surfaces and planes stay, the alignment is kept and repair steps are re-run on the new view (it used to apply only to the next scan).
+- **View quality is in the status bar** (the View box at the bottom of the window), so a big scan can be switched between a light view and full detail without opening Settings. Every start opens at Balanced: a full-resolution view left on from last time made a 400 MB scan take minutes to open.
+
+### Fixed
+- **Windows: ordinary hints were shown as a "something went wrong" window.** About 20 common clicks (*Kane Clean* on a clean scan, *STEP file* with nothing to export yet, *Fit primitive* with nothing painted...) opened the error report instead of saying what to do first. They are now one plain line at the top, as intended.
+- **Push all sketches** sent sketches that were already there a second time, leaving two bodies on top of each other. It now sends only what is new, and pushing the same sketch twice asks first.
+- A **Push to Fusion** (or FreeCAD) button appears at the bottom of every step when there is something new to send. Before, holes added to the list were said to go "on Send" with no such button in sight.
+- **Hole and boss sizes:** a hole measuring 6.50 mm was sent as 6.4, the nearest size on the list, and a 50.5 mm one as 51. Half millimetres now count as sizes and the closest one wins, so a good measurement is never rounded to a worse one.
+- **Fusion: some holes came in as plain extruded cuts** instead of editable Hole features, when the first drilling direction led out of the part. The add-in now tries the other direction, and says so if Fusion still refuses.
+- **2D Measure (flatbed scans and photos)** measured outlines a few pixels too small on clean images, about 0.4 mm on a 40 mm circle at 300 dpi: the automatic threshold sat at the dark side of the edge instead of halfway.
+- **Extruding an outline with gaps:** Kanekata now says how many pieces are open and will be left out, before and after the push. In Fusion, an outline that is not closed at all was dropped without a word.
+- Leaving *Prepare* with an unanswered **Auto align** proposal threw it away silently. Kanekata now asks for Accept or Discard first.
+- The **sample bracket** had over a thousand small gaps, so a first cut came out in pieces. It is now a whole scan that cuts into one clean outline.
+- **Fusion link:** one surface that cannot be built no longer stops the others, the preview goes away when Kanekata closes, and Kanekata says when Fusion is still running an older add-in and needs a restart.
+- **Cuts through CAD files:** a round with a flat (a D-shaft) came back as a full circle; a box with one side missing could come back as one arc; round corners on an open cut were split into several arcs; and a plane lying on the face of one part of an assembly left out the other parts.
+- **Fillets next to a very short edge** could run past the end of that edge.
+- **Long shallow curves** (a panel edge with a radius bigger than the part) were drawn as straight lines. They are now arcs, on scans too.
+- **Linux: Kanekata crashed at start on Ubuntu 20.04** and could do so on other distributions: only one of two keyboard libraries that must be the same version was in the AppImage. It now uses the system's pair, or its own where there is none.
+- **Sketch on face accepted gently curved areas** (a helmet shell, a domed panel) as flat and drew an outline up to 2 mm off the part. It now refuses them and says how far the area bows. Scanner grain and the slight bow of a printed face still count as flat, and a selection that runs from a flat face into a curve keeps only the flat part.
+- **Cuts through assemblies** (circuit boards, parts that touch or share edges) were 0.3-1 mm off in places: where several parts meet, the lines of the cut were joined in the wrong order. Each part now gives its own outline.
+- **Open cuts** (a hole in the scan, a part with a missing face): design intent pulled the two loose ends together and could draw a line or an arc across the gap. The gap now stays open, and cuts through incomplete scans follow the scan more closely.
+- **Sketch on face on CAD exports** was up to 0.85 mm off: the outline was fitted with the scan tolerance, so a straight edge ran into a corner round and one arc stood in for it. An exact face (flat to the last digit) is now fitted through its own vertices; a round met at an angle (an ellipse) becomes a chain of arcs that stays on it. All faces of a 164-triangle test part now sketch within 0.01 mm.
+- **Smart grow with Whole plane on CAD exports** crept over the steps of a tessellated fillet next to a flat face (a "flat" face read 0.3 mm off). It now takes exactly the triangles on the clicked face's plane.
+- **Cut + fit sketch on CAD exports** could return one circle 5-16 mm off the part: the uneven point spacing of a clean cut read as scanner noise and raised the tolerance. Clean cuts are now fitted tightly (within 0.025 mm on the test part); scans are unchanged.
+- **Smart grow / paint highlights** disappeared when the view was turned to the other side of an open scan (a panel) and came back only at the old angle. Highlights now show from every side.
+- Linux: the guided tour and the Model page hint no longer mention Fusion.
+- **Fit primitive on CAD holes** read about 1 % small (r 3.27 for a D6.6 hole) when the hole had few, large triangles: the fit used points on the flat facets, which lie inside the round. It now fits the vertices, which lie on it, and gives the exact size.
+- **Auto align on CAD exports** showed a cylinder datum RMS of up to 0.025 mm on coarse holes. That was the facet sag of the mesh, not an error of the datum; the RMS shown is now the vertices' own (0.000 on a CAD export).
+- **Cut + fit sketch on coarse CAD meshes** reported up to 0.30 mm deviation for a circle that passes exactly through every vertex. Exact cuts are now measured at their vertices.
+- **Exact circle sizes were rounded** to a nearby standard size (D10.4 became D10.5) when two equal circles were found. On a CAD export a size is now snapped only when the points stay within the exact tolerance; scans are unchanged.
+- **A hole cut at an angle** (an ellipse) or a cone cut along its side came out as a run of short straight lines. It is now a chain of arcs through the vertices.
+- **Small fillets** (pad corners a few hundredths of a millimetre round) came out as straight lines because they are smaller than the sketch tolerance; they are now arcs.
+- **CAD exports with touching bodies** (circuit boards and assemblies) could show several millimetres of deviation on a cut that was fitted correctly: where two bodies share an edge, the cut runs out along it and back. These zero-width spurs are now left out, and open cuts through such files are fitted through their vertices instead of with the scan tolerance.
+- On an exact fit, design intent could move a corner up to 0.1 mm where two nearly parallel lines meet; corners now move only within the exact tolerance.
+- **The part looked cut in half** (or a scan's bottom face showed as orange scraps) on going from Repair to Model: Section view stayed on from earlier and clipped the part at XY 0. The Model page now always opens with Section view off, and a live cut at a plane lying on a face is shown a little inside the part.
+- **Cut + fit sketch at a plane lying on a face of a CAD export** (XY at 0 on a part aligned to its base) cut 0.6 mm inside the part, which misses the rounds along the face's edges. It now gives that face's exact outline. A plane set a little off the face (0.3 mm, say) is a real cut, as set.
+- **Sketch on face after Smart grow ran onto the rounds** (Whole plane off) read the selection as a 0.24 mm RMS "flat" face and fitted it up to 0.63 mm off. On a CAD export it now takes the exact flat face inside the selection.
+- **Sketch on face dropped small holes** in a large CAD face (any hole under 3 % of the outline's length, e.g. D4 holes in a 120 mm plate). On an exact face every hole is kept; scans still drop edge scraps.
+- **Round corners on scans came out too big** (an R6 corner read R6.1-6.4, the sketch 0.2 mm off on a scan with 0.01 mm grain): a straight side ran on into each round, the symmetry step and the corner rebuild moved the arc ends. Corners are now fitted as side - round - side and read their true radius; the reported deviation follows the scan's grain.
+- **A slot on a scan** could sit 0.1 mm off its points (its centre came from the box of the points); it is now fitted to all of them.
+- **Thin-wall scans (helmets, covers) got a 2.5 mm sketch tolerance:** the grain was measured across both sides of the wall. The grain is now read from one side only (a 2 mm shell with 0.02 mm grain: tolerance 0.2 mm, cut within 0.19 mm instead of 2.2 mm).
+- **Big scans were sketched as CAD:** on a large part a little grain passed for an exact mesh, and a cut came back as hundreds of pieces. Only an exact mesh is fitted as one now.
+- **Small holes and features on rough scans** could come out as one circle or two lines 1-3 mm off (the curve of a small round read as noise and loosened the fit). Every profile is now checked against its points and refitted when it does not follow them; a slot, a profile with a side across two part rounds and a chamfer are told apart correctly.
+- **Design intent** (squaring, equal radii, symmetry, slots) is now undone for a profile it would push past the sketch tolerance.
+- **Smart grow on a CAD export** takes the clicked flat face without crossing onto the rounds beside it, with Whole plane off too.
+
 ## [1.4.3-beta] – 2026-12-26 (Linux only)
 
 ### Fixed

@@ -1,6 +1,6 @@
 # Kanekata
 
-**English** | [日本語](README.ja.md)
+**English** | [日本語](README.ja.md) | [www.kanekata.com](https://www.kanekata.com)
 
 *矩形 — "kane", the carpenter's square, and "kata", form. Formerly ScanTrue.*
 
@@ -20,10 +20,21 @@ your open design, while colouring how far your CAD is from the scan. Free to use
 and no subscription, so it is fine for customer parts under NDA and for shops with no
 internet on the floor.
 
-**Not on Fusion?** Kanekata runs on its own too: align and model the scan, then use
-**Export STEP** to open the result in FreeCAD, SolidWorks, Onshape, Inventor or any other
-CAD program. The live link and timeline features are Fusion-only; the STEP file carries
-the exact geometry (sketches extruded as solids, fitted cylinders, planes and surfaces).
+**Not on Fusion?** FreeCAD 1.0 and newer has its own live link (Windows and Linux), and
+**Export STEP** takes the result to SolidWorks, Onshape, Inventor or any other CAD program.
+The STEP file carries the exact geometry (sketches extruded as solids, fitted cylinders,
+planes and surfaces).
+
+### Works with
+
+| CAD program | Link | What arrives |
+|---|---|---|
+| Autodesk Fusion (Windows) | Live add-in | Parametric timeline features: sketches, extrudes, revolves, lofts, Hole features with threads, fillets, chamfers, planes, axes, surfaces; deviation pull-back and preview ghosts |
+| FreeCAD 1.0+ (Windows, Linux) | Live add-on | Constrained sketches, extrusions, revolves, lofts, drilled / counterbored holes cut into the solid, fillets, chamfers, datum planes, axes and points, B-spline surfaces, preview ghosts, deviation pull-back |
+| SolidWorks, Onshape, Inventor, Solid Edge, others | STEP file | The modelled solids and surfaces, exact |
+
+The installer ticks the add-in for each program it finds. Add or update one later from
+**Settings > CAD connections**, and pick the program to send to in the status bar.
 
 **Opens:** STL, PLY, OBJ, 3MF, GLB / glTF (phone and photogrammetry apps) and OFF meshes,
 and point clouds (ASC, XYZ, PTS, TXT, point-only PLY), which are meshed as they open.
@@ -37,7 +48,7 @@ and point clouds (ASC, XYZ, PTS, TXT, point-only PLY), which are meshed as they 
 
 > **This is a beta (1.4 Beta).** It works end to end but has been tested on a limited set
 > of scanners and Fusion setups. Please report anything odd with the
-> **v1.4 Beta — Report bug** button in the toolbar or on the
+> **v1.5 Beta — Report bug** button in the toolbar or on the
 > [Issues](https://github.com/cadman86/Kanekata/issues) page. Test scans from Revopoint,
 > Creality, Einstar and other scanners are very welcome.
 
@@ -92,8 +103,8 @@ the source code is not published. This repository holds the installers (under
 changelog and the issue tracker. See [License](#license).
 
 **Does it run on Mac or Linux?** Linux: yes, as a beta AppImage for x86-64 distributions
-(see [Linux](#linux-beta)); there the program runs standalone and *Export STEP* takes the
-result to your CAD program, because Fusion does not run on Linux. Mac: not yet.
+(see [Linux](#linux-beta)); Fusion does not run on Linux, so the live link goes to FreeCAD
+there, and *Export STEP* covers other CAD programs. Mac: not yet.
 
 **Which scanners does it work with?** Any scanner or app that exports one of the file types
 above: STL, PLY, OBJ, 3MF, GLB / glTF, OFF or an ASC / XYZ / PTS point cloud. Reports from
@@ -206,19 +217,20 @@ or a Remote Desktop session without OpenGL 3.2) instead of closing silently.
 
 ### Windows
 
-1. Download **`Kanekata-Setup-1.4.2-beta.exe`** from
+1. Download **`Kanekata-Setup-1.5.0-beta.exe`** from
    [Releases](https://github.com/cadman86/Kanekata/releases). Everything is inside:
-   Python, libraries, the program, the Fusion add-in and two sample scans. No internet is
+   Python, libraries, the program, the Fusion and FreeCAD add-ins and two sample scans. No internet is
    needed during the install.
 2. Run it. It installs for your Windows user only (`%LOCALAPPDATA%\Programs\Kanekata`) and
    needs no administrator rights.
    - **SmartScreen:** the beta installers are not code-signed, so Windows may say
      "Windows protected your PC". Click **More info → Run anyway**. You can check the file
      against `SHA256SUMS.txt` on the release page:
-     `certutil -hashfile Kanekata-Setup-1.4.2-beta.exe SHA256`.
+     `certutil -hashfile Kanekata-Setup-1.5.0-beta.exe SHA256`.
    - An older *ScanTrue* development install is removed automatically.
 3. Restart Fusion. The **KanekataBridge** add-in loads by itself and adds
-   **Kanekata Align Mesh** to the **Mesh** tab under **Modify**.
+   **Kanekata Align Mesh** to the **Mesh** tab under **Modify**. FreeCAD users: restart
+   FreeCAD; the add-on connects by itself.
 
 **Two ways to start:** from the desktop shortcut (then open a scan), or in Fusion select a
 mesh body and choose *Mesh → Modify → Kanekata Align Mesh*. Either way, Kanekata connects to
@@ -226,31 +238,35 @@ Fusion by itself; the status bar shows *Fusion: connected*.
 
 **Updates:** Kanekata checks GitHub for a newer release on start and shows a banner; one
 click downloads and runs the small update installer. **Uninstall:** *Settings → Apps →
-Kanekata → Uninstall* (removes the program and the add-in).
+Kanekata → Uninstall* (removes the program and the Fusion and FreeCAD add-ins).
 
 ### Linux (beta)
 
-1. Download **`Kanekata-1.4.3-beta-x86_64.AppImage`** from
+1. Download **`Kanekata-1.5.0-beta-x86_64.AppImage`** from
    [Releases](https://github.com/cadman86/Kanekata/releases). It holds Python, the
    libraries and the program; nothing is installed system-wide.
 2. Make it executable and run it:
    ```sh
-   chmod +x Kanekata-1.4.3-beta-x86_64.AppImage
-   ./Kanekata-1.4.3-beta-x86_64.AppImage
+   chmod +x Kanekata-1.5.0-beta-x86_64.AppImage
+   ./Kanekata-1.5.0-beta-x86_64.AppImage
    ```
    Ubuntu 22.04 and newer need `libfuse2` (`sudo apt install libfuse2`), or start it with
    `--appimage-extract-and-run`.
-3. Fusion does not run on Linux, so there is no live link: the status bar shows
-   *Standalone*. Model in Kanekata and use **Export STEP** to open the result in FreeCAD,
-   Onshape or another CAD program.
+3. Fusion does not run on Linux; the live link goes to **FreeCAD** instead. Open
+   **Settings > CAD connections**, press **Install add-on** next to FreeCAD, then restart
+   FreeCAD. The status bar shows *FreeCAD: connected* and **P** pushes into the open
+   FreeCAD document. **Export STEP** covers every other CAD program.
 
 On a Wayland desktop Kanekata runs through XWayland (the 3D view uses OpenGL via GLX).
 **Updates** replace the AppImage in place and restart it. **Uninstall:** delete the file;
-settings are in `~/.config/Kanekata` and `~/.local/share/Kanekata`.
+settings are in `~/.config/Kanekata` and `~/.local/share/Kanekata`, the FreeCAD add-on in
+`~/.local/share/FreeCAD/Mod/Kanekata`.
+
+![A part modelled in Kanekata, pushed live into FreeCAD: face sketch extruded, two holes cut](docs/screenshots/freecad%20live%20link.png)
 
 ## 60-second quickstart
 
-Try it with `samples/bracket_scan.stl` (Start menu → Kanekata → *Sample scans*).
+Try it with `samples/bracket_scan.ply` (Start menu → Kanekata → *Sample scans*).
 
 1. **Open** the scan: drop it on the start screen (or press Ctrl+O) – STL, PLY, OBJ, 3MF, GLB / glTF or OFF, or an ASC / XYZ / PTS point cloud. **Kane Clean** checks it straight away;
    if it reports dust, broken faces, pinholes or a turntable, press **Kane Clean** to fix
@@ -260,7 +276,7 @@ Try it with `samples/bracket_scan.stl` (Start menu → Kanekata → *Sample scan
 3. **Model:** in step 3, press **G** (Smart grow), click a face or hole, then **Fit
    primitive**. Press **Std** to snap a hole to a standard size. Tick **Preview in Fusion**
    to see it as a ghost first.
-4. **Push:** press **P**. The plane, hole or boss appears in Fusion's timeline as a native
+4. **Push:** press **P**, or **Push to Fusion** at the bottom of the panel. The plane, hole or boss appears in Fusion's timeline as a native
    feature. For profiles, **Cut + fit sketch** gives a dimensioned, constrained sketch
    (slots and bolt circles included) with its extrude.
 5. **Check:** model in Fusion, then go to step 4 (Check & Export) and press **Compare with
@@ -273,7 +289,7 @@ Advanced** switch (top right) shows just the main tools or every tool.
 
 ## Beta feedback and bug reports
 
-- **In the app:** **v1.4 Beta — Report bug** (toolbar) opens a GitHub issue already filled
+- **In the app:** **v1.5 Beta — Report bug** (toolbar) opens a GitHub issue already filled
   with the Kanekata version, Windows build, CPU, memory, OpenGL renderer and Fusion link
   state. It never sends file names or geometry, and you review it before submitting.
 - **On GitHub:** [open an issue](https://github.com/cadman86/Kanekata/issues/new). Say

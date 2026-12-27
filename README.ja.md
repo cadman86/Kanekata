@@ -12,7 +12,7 @@
 
 **完全オフライン。スキャンデータは PC の外に出ません。** クラウド処理・アップロード・アカウント登録・サブスクリプションは一切ありません。NDA のある顧客部品や、ネットにつながらない現場でもそのまま使えます。
 
-**Fusion を使っていない場合：** Kanekata 単体でも位置合わせとモデリングができ、**STEP 書き出し**で FreeCAD、SolidWorks、Onshape、Inventor など他の CAD に渡せます。ライブ接続とタイムラインへの送信は Fusion 専用です。
+**Fusion を使っていない場合：** Kanekata 単体でも位置合わせとモデリングができ、**STEP 書き出し**で FreeCAD、SolidWorks、Onshape、Inventor など他の CAD に渡せます。FreeCAD 1.0 以降にもライブ接続できます（Windows / Linux）。タイムラインへの送信は Fusion 専用です。
 
 [ダウンロード（Releases）](https://github.com/cadman86/Kanekata/releases)
 
@@ -56,7 +56,7 @@ STL を一発で STEP に変換する無料ツールは数多くあり、その�
 | 項目 | 最低 | 推奨（200万三角形以上のスキャン） |
 |---|---|---|
 | OS | Windows 10 64ビット（1903以降）、または Linux x86-64（glibc 2.29 以降：Ubuntu 20.04、Debian 11、Fedora 30 以降） | Windows 10 / 11 64ビット |
-| CAD | Autodesk Fusion（Personal / Commercial / Education） | 最新の Fusion |
+| CAD | Autodesk Fusion（Personal / Commercial / Education）、または FreeCAD 1.0 以降 | 最新の Fusion または FreeCAD |
 | CPU | 4コア x86-64（Core i5 / Ryzen 5） | 6コア以上 |
 | メモリ | 8 GB | 16〜32 GB |
 | グラフィック | OpenGL 3.2 以上 | 専用 GPU |
@@ -88,7 +88,7 @@ STL を一発で STEP に変換する無料ツールは数多くあり、その�
    ./Kanekata-*-x86_64.AppImage
    ```
    Ubuntu 22.04 以降では `libfuse2` が必要です（`sudo apt install libfuse2`）。または `--appimage-extract-and-run` を付けて起動してください。
-3. Linux では Fusion が動かないため、ライブリンクはありません（ステータスバーに *Standalone* と表示）。Kanekata でモデリングし、**Export STEP** で FreeCAD、Onshape などの CAD に読み込んでください。
+3. Linux では Fusion が動かないため、ライブリンクは **FreeCAD** につながります。**Settings > CAD connections** で FreeCAD の **Install add-on** を押し、FreeCAD を再起動してください（ステータスバーに *FreeCAD: connected* と表示）。そのほかの CAD には **Export STEP** で渡せます。
 
 **アップデート：** AppImage ファイルをその場で置き換えて再起動します。**アンインストール：** ファイルを削除するだけです（設定は `~/.config/Kanekata` と `~/.local/share/Kanekata`）。
 
