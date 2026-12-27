@@ -2,7 +2,24 @@
 
 All notable changes to Kanekata. Versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.6.0-beta] – 2026-12-28
+
+### Changed
+- **A cleaner window.** One orange button at a time shows the natural next step; headings and thin lines replace the boxes; long explanations moved behind a small "?". Every button keeps its place and name.
+- **Holes and bosses are set out as a table:** measured size, length, the size that will be used and the fit. Rough fits wait behind a line that says how many there are.
+- **The strip along the bottom** is laid out like a drawing's title block: part, step, view quality, CAD program and triangles. Click *not connected* to get to the add-in settings.
+- **Holes and bosses that are not round say so:** the list shows the widest and narrowest diameter (*not round: 30.07 x 28.52*) instead of one size, starts from the measured size, and asks before it adds an oval as a round hole or boss.
+
+### Fixed
+- **Hole and boss sizes on scans** were pulled by grooves, lips and other surfaces beside the clean part: on a carburettor scan a 34.8 mm spigot read 34.4. The size now comes from the clean straight run.
+- **Smart grow also selected loose specks** elsewhere on a scan that had not been cleaned, so *Fit primitive* gave a meaningless size: a 30 mm bore came out as 130.8 mm. Only the clicked surface is selected now.
+- **Fit primitive no longer shows a size that means nothing.** When the selection has spread past the round wall you clicked, only that wall is fitted; when no shape comes near, it says so and makes nothing. A bore that is not round shows both diameters, and asks before it is added as a round one.
+- **Clicking one side of an oval bore** could report half of it as a round hole (28.0 or 30.5 mm for a 30.1 x 28.5 bore). The whole wall is read now.
+- **Sketch on face follows rounded lugs.** The outline of a cast or machined face on a scan is now fitted as a whole: on a water pump's gasket face the round lugs came out as sharp corners, up to 14.8 mm off; it now follows the edge within 0.4 mm and every joint is closed.
+- **FreeCAD: outlines with inward arcs** were folded up, so the extrude gave no solid or the wrong one.
+- **Whole plane** takes all of a big machined face that bows slightly. A 250 mm gasket face with 0.2 mm of bow lost its ends.
+- The orange highlight of a selected inside wall no longer shows through onto the outside of a thin part.
+- A spigot beside a housing could be missing from the list, or be shown much longer than it is.
 
 ## [1.5.0-beta] – 2026-12-27
 

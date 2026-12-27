@@ -1,4 +1,4 @@
-# Kanekata 1.5.0-beta – Reference Guide
+# Kanekata 1.6.0-beta – Reference Guide
 
 This guide is organised by task. It is also inside the program: **Help → Reference Guide**
 (works offline). For the Fusion add-in in detail see [FUSION_ADDIN.md](FUSION_ADDIN.md).
@@ -222,7 +222,7 @@ viewport as a see-through blue ghost while you adjust them. Nothing enters the t
 until you push.
 
 **Holes and bosses.** **Find holes and bosses** lists every round feature with its size;
-tick the ones you want and **Add ticked as features**.
+tick the ones you want and **Add ticked as features**. Rough fits are hidden at first; *Show rough fits* under the list brings them back.
 - **Size**: pick a hole or boss in the list to see what it can be: the measured size, the
   nearest standard size (chosen unless you pick another), a thread, or an ISO 273
   clearance hole for a screw (close, medium or loose). A scanner cannot see thread crests,
@@ -419,7 +419,7 @@ Graphics*.
 **Recovering work.** After a crash, Kanekata offers the autosave on the next start.
 Sessions are in your `.kanekata` files; the autosave lives in `%LOCALAPPDATA%\Kanekata`.
 
-**Reporting a bug.** Use **v1.5 Beta — Report bug** in the toolbar. It opens a GitHub
+**Reporting a bug.** Use **v1.6 Beta — Report bug** in the toolbar. It opens a GitHub
 issue with the version and system details filled in (no file names or geometry). Attach
 a scan if you can share it, and name the scanner.
 

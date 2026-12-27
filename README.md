@@ -44,11 +44,11 @@ and point clouds (ASC, XYZ, PTS, TXT, point-only PLY), which are meshed as they 
 [![License: Freeware](https://img.shields.io/badge/license-freeware-blue)](LICENSE.txt)
 [![Works offline](https://img.shields.io/badge/works-100%25%20offline-2ea44f)](#privacy)
 
-<p align="center"><img src="docs/screenshots/05%20Holes%20and%20bosses%20found.png" alt="Kanekata finding every hole on a scanned bracket" width="900"></p>
+<p align="center"><img src="docs/screenshots/10%20Whole%20gasket%20face%20selected.png" alt="The whole gasket face of a scanned water pump selected in Kanekata" width="900"></p>
 
-> **This is a beta (1.4 Beta).** It works end to end but has been tested on a limited set
+> **This is a beta (1.6 Beta).** It works end to end but has been tested on a limited set
 > of scanners and Fusion setups. Please report anything odd with the
-> **v1.5 Beta — Report bug** button in the toolbar or on the
+> **v1.6 Beta — Report bug** button in the toolbar or on the
 > [Issues](https://github.com/cadman86/Kanekata/issues) page. Test scans from Revopoint,
 > Creality, Einstar and other scanners are very welcome.
 
@@ -143,6 +143,12 @@ chamfer.
 
 ## Screenshots
 
+**Select a whole face with one click.** The gasket face of a scanned water pump, picked with *Smart grow* and *Whole plane*. The holes and pockets stay out.
+
+![Whole gasket face selected](docs/screenshots/10%20Whole%20gasket%20face%20selected.png)
+
+The pictures below were taken with version 1.4. The window has been tidied up since; the buttons are in the same places.
+
 **Kane Clean checks every scan as it opens.** Floating dust, broken faces, pinholes and a turntable under the part are reported straight away.
 
 ![Kane Clean checks every scan](docs/screenshots/01%20Kane%20Clean%20checks%20every%20scan.png)
@@ -217,7 +223,7 @@ or a Remote Desktop session without OpenGL 3.2) instead of closing silently.
 
 ### Windows
 
-1. Download **`Kanekata-Setup-1.5.0-beta.exe`** from
+1. Download **`Kanekata-Setup-1.6.0-beta.exe`** from
    [Releases](https://github.com/cadman86/Kanekata/releases). Everything is inside:
    Python, libraries, the program, the Fusion and FreeCAD add-ins and two sample scans. No internet is
    needed during the install.
@@ -226,7 +232,7 @@ or a Remote Desktop session without OpenGL 3.2) instead of closing silently.
    - **SmartScreen:** the beta installers are not code-signed, so Windows may say
      "Windows protected your PC". Click **More info → Run anyway**. You can check the file
      against `SHA256SUMS.txt` on the release page:
-     `certutil -hashfile Kanekata-Setup-1.5.0-beta.exe SHA256`.
+     `certutil -hashfile Kanekata-Setup-1.6.0-beta.exe SHA256`.
    - An older *ScanTrue* development install is removed automatically.
 3. Restart Fusion. The **KanekataBridge** add-in loads by itself and adds
    **Kanekata Align Mesh** to the **Mesh** tab under **Modify**. FreeCAD users: restart
@@ -242,13 +248,13 @@ Kanekata → Uninstall* (removes the program and the Fusion and FreeCAD add-ins)
 
 ### Linux (beta)
 
-1. Download **`Kanekata-1.5.0-beta-x86_64.AppImage`** from
+1. Download **`Kanekata-1.6.0-beta-x86_64.AppImage`** from
    [Releases](https://github.com/cadman86/Kanekata/releases). It holds Python, the
    libraries and the program; nothing is installed system-wide.
 2. Make it executable and run it:
    ```sh
-   chmod +x Kanekata-1.5.0-beta-x86_64.AppImage
-   ./Kanekata-1.5.0-beta-x86_64.AppImage
+   chmod +x Kanekata-1.6.0-beta-x86_64.AppImage
+   ./Kanekata-1.6.0-beta-x86_64.AppImage
    ```
    Ubuntu 22.04 and newer need `libfuse2` (`sudo apt install libfuse2`), or start it with
    `--appimage-extract-and-run`.
@@ -289,7 +295,7 @@ Advanced** switch (top right) shows just the main tools or every tool.
 
 ## Beta feedback and bug reports
 
-- **In the app:** **v1.5 Beta — Report bug** (toolbar) opens a GitHub issue already filled
+- **In the app:** **v1.6 Beta — Report bug** (toolbar) opens a GitHub issue already filled
   with the Kanekata version, Windows build, CPU, memory, OpenGL renderer and Fusion link
   state. It never sends file names or geometry, and you review it before submitting.
 - **On GitHub:** [open an issue](https://github.com/cadman86/Kanekata/issues/new). Say
