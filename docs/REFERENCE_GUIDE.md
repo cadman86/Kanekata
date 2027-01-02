@@ -1,4 +1,4 @@
-# Kanekata 1.6.0-beta – Reference Guide
+# Kanekata 1.6.1-beta – Reference Guide
 
 This guide is organised by task. It is also inside the program: **Help → Reference Guide**
 (works offline). For the Fusion add-in in detail see [FUSION_ADDIN.md](FUSION_ADDIN.md).

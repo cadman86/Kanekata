@@ -223,7 +223,7 @@ or a Remote Desktop session without OpenGL 3.2) instead of closing silently.
 
 ### Windows
 
-1. Download **`Kanekata-Setup-1.6.0-beta.exe`** from
+1. Download **`Kanekata-Setup-1.6.1-beta.exe`** from
    [Releases](https://github.com/cadman86/Kanekata/releases). Everything is inside:
    Python, libraries, the program, the Fusion and FreeCAD add-ins and two sample scans. No internet is
    needed during the install.
@@ -232,7 +232,7 @@ or a Remote Desktop session without OpenGL 3.2) instead of closing silently.
    - **SmartScreen:** the beta installers are not code-signed, so Windows may say
      "Windows protected your PC". Click **More info → Run anyway**. You can check the file
      against `SHA256SUMS.txt` on the release page:
-     `certutil -hashfile Kanekata-Setup-1.6.0-beta.exe SHA256`.
+     `certutil -hashfile Kanekata-Setup-1.6.1-beta.exe SHA256`.
    - An older *ScanTrue* development install is removed automatically.
 3. Restart Fusion. The **KanekataBridge** add-in loads by itself and adds
    **Kanekata Align Mesh** to the **Mesh** tab under **Modify**. FreeCAD users: restart
@@ -248,13 +248,13 @@ Kanekata → Uninstall* (removes the program and the Fusion and FreeCAD add-ins)
 
 ### Linux (beta)
 
-1. Download **`Kanekata-1.6.0-beta-x86_64.AppImage`** from
+1. Download **`Kanekata-1.6.1-beta-x86_64.AppImage`** from
    [Releases](https://github.com/cadman86/Kanekata/releases). It holds Python, the
    libraries and the program; nothing is installed system-wide.
 2. Make it executable and run it:
    ```sh
-   chmod +x Kanekata-1.6.0-beta-x86_64.AppImage
-   ./Kanekata-1.6.0-beta-x86_64.AppImage
+   chmod +x Kanekata-1.6.1-beta-x86_64.AppImage
+   ./Kanekata-1.6.1-beta-x86_64.AppImage
    ```
    Ubuntu 22.04 and newer need `libfuse2` (`sudo apt install libfuse2`), or start it with
    `--appimage-extract-and-run`.

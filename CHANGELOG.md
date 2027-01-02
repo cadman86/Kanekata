@@ -2,6 +2,18 @@
 
 All notable changes to Kanekata. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.6.1-beta] – 2027-01-02
+
+### Added
+- **Rounded corners say what they are.** Click the round part of a corner or fillet with *Round* and it reads *Rounded corner R 8.01*, measured on the round part only. Works on scans and on CAD-made files.
+
+### Fixed
+- **A rounded corner could be read as a hole or boss of the wrong size.** The flat sides beside it were fitted with it: an R8 corner came out as an 18 to 25 mm boss.
+- **Auto align left some CAD-made files turned by a degree or two.** A side made of only a few large triangles was not seen, so nothing squared the part up.
+- **A flat-face pick on a curved wall** was accepted as flat and could tilt the part. It is now refused, with a hint to pick it as a round feature.
+- **Picking the edge of a hole** near other edges could fit their outline instead (8.33 mm beside an 8.00 mm hole). Edges that are not round are left out.
+- A click on a hole that is already in the list now always gives the size shown in the list.
+
 ## [1.6.0-beta] – 2026-12-28
 
 ### Changed
